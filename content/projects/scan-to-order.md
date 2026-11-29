@@ -7,12 +7,12 @@ year: 'November 2025'
 discipline: 'Kotlin / Android / Firestore / REST'
 featured: true
 weight: 10
-external_url: 'https://github.com/sojupie/Scan2Go_PoC'
+external_url: 'https://github.com/marmenlind/Scan2Go_PoC'
 ---
 
 An Android Proof-of-Concept streamlining B2B inventory management via on-device barcode scanning.
 
-<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/sojupie/Scan2Go_PoC" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a></p>
+<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/Scan2Go_PoC" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a></p>
 
 <a href="https://youtube.com/shorts/-f4jlpWfxGo?feature=share" target="_blank" rel="noopener noreferrer">Video demo</a>
 

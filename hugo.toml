@@ -7,7 +7,7 @@ enableRobotsTXT = true
   author = 'Olle Marmenlind'
   description = 'Final-year KTH Computer Engineering student with experience in embedded and full-stack engineering and technical product ownership.'
   email = 'olle@marmenlind.com'
-  github = 'https://github.com/sojupie'
+  github = 'https://github.com/marmenlind'
   cv = '/assets/docs/CV_OLLE_MARMENLIND_RESUME.pdf'
 
 [markup]

@@ -10,7 +10,7 @@ external_url: 'https://tokencatalog.dev'
 embed_title: 'Token Catalog live preview'
 external_label: 'Visit Token Catalog'
 external_icon: 'open_in_new'
-github_url: 'https://github.com/sojupie/tokens'
+github_url: 'https://github.com/marmenlind/TokenCatalog'
 featured: true
 ---
 
@@ -44,8 +44,8 @@ values, including changes to individual settings. Dates record when a change
 was observed. Incomplete captures remain marked as partial.
 
 The same data is available through a public JSON API, Markdown responses and
-read-only MCP tools. See [usage](https://github.com/sojupie/tokens/blob/main/docs/usage.md) and
-[API and agent access](https://github.com/sojupie/tokens/blob/main/docs/reference/agents.md).
+read-only MCP tools. See [usage](https://github.com/marmenlind/TokenCatalog/blob/main/docs/usage.md) and
+[API and agent access](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md).
 
 ## Component playground
 
@@ -57,7 +57,7 @@ site and its examples.
 
 The gallery and playground use the same Forge assets. Specimen markup,
 component styling and browser behavior have separate source files; see the
-[component authoring map](https://github.com/sojupie/tokens/blob/main/docs/architecture.md#component-authoring) to follow a
+[component authoring map](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md#component-authoring) to follow a
 component from its example to its token bindings. These components ship with the site and are shared with the motion tools through
 the Forge package in this repository. There is no standalone package release.
 
@@ -78,8 +78,8 @@ browser. Download a `.motion` project file to keep a portable copy, including it
 videos and measurements. Videos and projects are not uploaded to the server.
 
 The tools share the catalog's navigation, themes and Forge components. Their
-source lives in [Material Motion Lab](https://github.com/sojupie/material-motion-lab)
-and [Carousel playground](https://github.com/sojupie/carousel-motion-lab).
+source lives in [Material Motion Lab](https://github.com/marmenlind/material-motion-lab)
+and [Carousel playground](https://github.com/marmenlind/carousel-motion-lab).
 
 ## Use with your agent
 
@@ -95,10 +95,10 @@ Give your agent this instruction:
 For agents that support installable skills:
 
 ```sh
-npx skills add sojupie/tokens --skill token-catalog
+npx skills add marmenlind/TokenCatalog --skill token-catalog
 ```
 
-The installer lets you choose your agent. The [skill](https://github.com/sojupie/tokens/blob/main/skills/token-catalog/SKILL.md)
+The installer lets you choose your agent. The [skill](https://github.com/marmenlind/TokenCatalog/blob/main/skills/token-catalog/SKILL.md)
 lives in this repo and reads the current API guide from the site. You do not need
 to clone or run the catalog to use its data.
 
@@ -112,7 +112,7 @@ Example requests:
 - “Compare the corner tokens for cards and dialogs.”
 - “Check which motion token values changed between retained captures.”
 
-See [API and agent access](https://github.com/sojupie/tokens/blob/main/docs/reference/agents.md) for setup and data formats.
+See [API and agent access](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md) for setup and data formats.
 
 ## Usage
 
@@ -152,17 +152,17 @@ Go module, and deployment.
 
 | Part | What it does | Source |
 | --- | --- | --- |
-| Source | Captures upstream data, verifies snapshots, compares changes, builds publications, and exports DTCG | [`source/`](https://github.com/sojupie/tokens/tree/main/source/) |
-| Catalog | Serves token tables, filters, downloads, history, API and agent interfaces, and usage reports | [`catalog/`](https://github.com/sojupie/tokens/tree/main/catalog/) |
-| Forge | Generates CSS and component state bindings, implements browser behavior, and checks the rendered result | [`forge/`](https://github.com/sojupie/tokens/tree/main/forge/) |
+| Source | Captures upstream data, verifies snapshots, compares changes, builds publications, and exports DTCG | [`source/`](https://github.com/marmenlind/TokenCatalog/tree/main/source/) |
+| Catalog | Serves token tables, filters, downloads, history, API and agent interfaces, and usage reports | [`catalog/`](https://github.com/marmenlind/TokenCatalog/tree/main/catalog/) |
+| Forge | Generates CSS and component state bindings, implements browser behavior, and checks the rendered result | [`forge/`](https://github.com/marmenlind/TokenCatalog/tree/main/forge/) |
 
-[`skills/`](https://github.com/sojupie/tokens/tree/main/skills/) contains the installable agent skill and the reference used
-by the hosted guide. [`cmd/tokens/`](https://github.com/sojupie/tokens/tree/main/cmd/tokens/) provides the shared CLI.
-Deployment configuration remains in [`deploy/`](https://github.com/sojupie/tokens/tree/main/deploy/).
+[`skills/`](https://github.com/marmenlind/TokenCatalog/tree/main/skills/) contains the installable agent skill and the reference used
+by the hosted guide. [`cmd/tokens/`](https://github.com/marmenlind/TokenCatalog/tree/main/cmd/tokens/) provides the shared CLI.
+Deployment configuration remains in [`deploy/`](https://github.com/marmenlind/TokenCatalog/tree/main/deploy/).
 
 Forge generates the catalog theme and shared components, including buttons,
-cards, chips, fields, menus, and dialogs. See [generated components](https://github.com/sojupie/tokens/blob/main/docs/reference/components.md)
-and [buttons](https://github.com/sojupie/tokens/blob/main/docs/reference/buttons.md) for supported variants, states, and checks.
+cards, chips, fields, menus, and dialogs. See [generated components](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/components.md)
+and [buttons](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/buttons.md) for supported variants, states, and checks.
 
 ## Material Design 3 data pipeline
 
@@ -178,8 +178,8 @@ styles also come from the published tokens.
 
 Scheduled updates carry out the same steps, retain a report for each run and
 check the candidate publication before activation. See
-[architecture](https://github.com/sojupie/tokens/blob/main/docs/architecture.md) for the data flow and
-[scheduled updates](https://github.com/sojupie/tokens/blob/main/docs/operations/updates.md) for review and recovery.
+[architecture](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md) for the data flow and
+[scheduled updates](https://github.com/marmenlind/TokenCatalog/blob/main/docs/operations/updates.md) for review and recovery.
 
 ## Run the catalog server locally
 
@@ -196,7 +196,7 @@ With an existing publication in `published/`, start the catalog server:
 ```
 
 Open [localhost:8081](http://127.0.0.1:8081) to browse the saved tokens. This starts
-the website and its data endpoints. The [agent access reference](https://github.com/sojupie/tokens/blob/main/docs/reference/agents.md)
+the website and its data endpoints. The [agent access reference](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md)
 explains public-origin configuration for discovery metadata and MCP.
 
 ### Create a Material Design 3 publication
@@ -215,8 +215,8 @@ The crawl fetches Google's source pages and payloads over the network.
 Subsequent server starts use the saved publication. On Windows, build
 `bin/tokens.exe` and use that executable for the same commands.
 
-See [development](https://github.com/sojupie/tokens/blob/main/docs/development.md) for tests and template changes, or
-[deployment](https://github.com/sojupie/tokens/blob/main/docs/operations/deployment.md) for Docker, scheduled updates and
+See [development](https://github.com/marmenlind/TokenCatalog/blob/main/docs/development.md) for tests and template changes, or
+[deployment](https://github.com/marmenlind/TokenCatalog/blob/main/docs/operations/deployment.md) for Docker, scheduled updates and
 usage reports. To use the hosted data from an agent, follow
 [Use with your agent](#use-with-your-agent).
 
@@ -226,7 +226,7 @@ Material Design 3 is the current collection. Its capture and extraction
 code reads Google's source payloads, and its website theme uses Material tokens.
 Adding another design system requires a source catalog, capture and extraction
 rules, publication mapping, a website theme and source attribution. The
-[development guide](https://github.com/sojupie/tokens/blob/main/docs/development.md#other-design-systems) describes those
+[development guide](https://github.com/marmenlind/TokenCatalog/blob/main/docs/development.md#other-design-systems) describes those
 integration points.
 
 The Material Design 3 page catalog defines capture coverage. Snapshots retain
@@ -236,17 +236,17 @@ be assessed against the pages captured in each run.
 
 ## Documentation
 
-- [Using the catalog](https://github.com/sojupie/tokens/blob/main/docs/usage.md)
-- [Developing and contributing](https://github.com/sojupie/tokens/blob/main/CONTRIBUTING.md)
-- [Architecture](https://github.com/sojupie/tokens/blob/main/docs/architecture.md)
-- [CLI, snapshots and publication](https://github.com/sojupie/tokens/blob/main/docs/README.md#reference)
-- [Deployment and recovery](https://github.com/sojupie/tokens/blob/main/docs/README.md#operations)
-- [Project history](https://github.com/sojupie/tokens/blob/main/docs/history/README.md)
+- [Using the catalog](https://github.com/marmenlind/TokenCatalog/blob/main/docs/usage.md)
+- [Developing and contributing](https://github.com/marmenlind/TokenCatalog/blob/main/CONTRIBUTING.md)
+- [Architecture](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md)
+- [CLI, snapshots and publication](https://github.com/marmenlind/TokenCatalog/blob/main/docs/README.md#reference)
+- [Deployment and recovery](https://github.com/marmenlind/TokenCatalog/blob/main/docs/README.md#operations)
+- [Project history](https://github.com/marmenlind/TokenCatalog/blob/main/docs/history/README.md)
 
 ## License and attribution
 
 Token Catalog engine code and original documentation are licensed under the
-[Business Source License 1.1 (BSL 1.1)](https://github.com/sojupie/tokens/blob/main/LICENSE), which converts to the
+[Business Source License 1.1 (BSL 1.1)](https://github.com/marmenlind/TokenCatalog/blob/main/LICENSE), which converts to the
 [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) three years
 after the publication date of each version or commit.
 
@@ -259,6 +259,6 @@ corporate design systems is strictly prohibited without a separate commercial ag
 Material Design 3 data comes from Google and retains its upstream terms.
 Bundled fonts, icons and dependencies retain their own licenses.
 
-Token Catalog is an independent project. See [third-party notices](https://github.com/sojupie/tokens/blob/main/THIRD_PARTY_NOTICES.md)
-and [licensing and source attribution](https://github.com/sojupie/tokens/blob/main/docs/licensing.md) for the distinction
+Token Catalog is an independent project. See [third-party notices](https://github.com/marmenlind/TokenCatalog/blob/main/THIRD_PARTY_NOTICES.md)
+and [licensing and source attribution](https://github.com/marmenlind/TokenCatalog/blob/main/docs/licensing.md) for the distinction
 between the software engine and the token data it publishes.

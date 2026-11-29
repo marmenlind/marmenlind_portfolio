@@ -8,7 +8,7 @@ year: 'March–June 2026'
 discipline: 'C# / ASP.NET Core / PostgreSQL / TypeScript / React'
 external_url: 'https://adwais.marmenlind.com'
 embed_title: 'ADWAIS live demo'
-github_url: 'https://github.com/sojupie/ADWAIS'
+github_url: 'https://github.com/marmenlind/ADWAIS'
 api_url: 'https://adwais.marmenlind.com/swagger/index.html'
 featured: true
 weight: 20
@@ -16,7 +16,7 @@ weight: 20
 
 A multi-organization platform for e-commerce analytics, endpoint monitoring, and team communication.
 
-<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/sojupie/ADWAIS" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a> <a class="inline-flex items-center gap-2 no-underline" href="https://adwais.marmenlind.com/swagger/index.html" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/swagger-api-icon.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">Swagger API</span><span class="sr-only"> (opens in new tab)</span></a></p>
+<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/ADWAIS" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a> <a class="inline-flex items-center gap-2 no-underline" href="https://adwais.marmenlind.com/swagger/index.html" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/swagger-api-icon.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">Swagger API</span><span class="sr-only"> (opens in new tab)</span></a></p>
 
 [Live interactive demo](https://adwais.marmenlind.com)
 
@@ -52,7 +52,7 @@ graph TD
 
 Other root files: `pnpm-workspace.yaml`, `.env.example`.
 
-Docs: [authentication](https://github.com/sojupie/ADWAIS/blob/main/docs/authentication.md), [multi-organization model](https://github.com/sojupie/ADWAIS/blob/main/docs/multi-organization.md), [observability](https://github.com/sojupie/ADWAIS/blob/main/docs/observability-overview.md), [Shopify order source](https://github.com/sojupie/ADWAIS/blob/main/docs/shopify-integration.md).
+Docs: [authentication](https://github.com/marmenlind/ADWAIS/blob/main/docs/authentication.md), [multi-organization model](https://github.com/marmenlind/ADWAIS/blob/main/docs/multi-organization.md), [observability](https://github.com/marmenlind/ADWAIS/blob/main/docs/observability-overview.md), [Shopify order source](https://github.com/marmenlind/ADWAIS/blob/main/docs/shopify-integration.md).
 
 ## Prerequisites
 
@@ -163,14 +163,14 @@ pnpm codegen
 
 ## License
 
-This repository is licensed under the MIT License. See [LICENSE](https://github.com/sojupie/ADWAIS/blob/main/LICENSE) for the full terms.
+This repository is licensed under the MIT License. See [LICENSE](https://github.com/marmenlind/ADWAIS/blob/main/LICENSE) for the full terms.
 
 The MIT copyright and permission notices must remain in source distributions
 and substantial portions of the software.
 
 ## Contributing
 
-By contributing, you agree to the terms in [CONTRIBUTING.md](https://github.com/sojupie/ADWAIS/blob/main/CONTRIBUTING.md).
+By contributing, you agree to the terms in [CONTRIBUTING.md](https://github.com/marmenlind/ADWAIS/blob/main/CONTRIBUTING.md).
 
 ## Acknowledgements
 
