@@ -93,7 +93,7 @@
       <h2 class="type-section" id="projects-title">Projects</h2>
     </div>
     <div class="md:col-span-4">
-      <p class="mb-6 text-sm leading-relaxed text-neutral-700">The three latest projects look like frontend design at a glance, though each has a clear reason for <em>why</em> it was built: TokenCatalog runs its own token ingestion pipeline and compiler because Material Design 3 was painful to use directly, TokenFoundry bridges internal designers, brand ownership, and external dev teams so nobody has to fight Webpack and Sass, and Material Motion Lab measures undisclosed animations from video. Most started with "There's no way people actually work with this" and "How hard could it be?". Write-ups are coming soon.</p>
+      <p class="mb-6 text-sm leading-relaxed text-neutral-700">The three latest projects look like frontend design at a glance, though each has a clear reason for <em>why</em> it was built: TokenCatalog runs its own token ingestion pipeline and compiler because Material Design 3 was painful to use directly, TokenFoundry bridges internal designers, brand ownership, and day-to-day operations with external dev teams without making a non-technical designer think about Webpack and Sass, and Material Motion Lab measures undisclosed animations from video. Most started with "There's no way people actually work with this" and "How hard could it be?". Write-ups are coming soon.</p>
       <ol class="m-0 list-none divide-y divide-neutral-300 p-0">
       {{ range (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByDate.Reverse }}
       <li class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
