@@ -29,18 +29,18 @@
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="profile"
     aria-labelledby="profile-title">
-    <header>
+    <div>
       <h2 class="type-section" id="profile-title">Profile</h2>
-    </header>
+    </div>
     <div class="prose prose-neutral max-w-none prose-p:mt-0 prose-p:mb-5 prose-p:text-black md:col-span-4">{{ partial "version-assets.html" .Content }}
     </div>
   </section>
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="education"
     aria-labelledby="education-title">
-    <header>
+    <div>
       <h2 class="type-section" id="education-title">Education</h2>
-    </header>
+    </div>
     <article class="grid grid-cols-4 gap-4 md:col-span-4 md:grid-cols-12 md:gap-6">
       <div class="col-span-4 md:col-span-5">
           <p class="type-meta mb-2">Expected June 2027</p>
@@ -63,9 +63,9 @@
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="experience"
     aria-labelledby="experience-title">
-    <header>
+    <div>
       <h2 class="type-section" id="experience-title">Experience</h2>
-    </header>
+    </div>
     <div class="divide-y divide-neutral-300 md:col-span-4">
       {{ range hugo.Data.experience.roles }}
       <article class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
@@ -89,9 +89,9 @@
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="projects"
     aria-labelledby="projects-title">
-    <header>
+    <div>
       <h2 class="type-section" id="projects-title">Projects</h2>
-    </header>
+    </div>
     <ol class="m-0 list-none divide-y divide-neutral-300 p-0 md:col-span-4">
       {{ range (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByDate.Reverse }}
       <li class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
@@ -185,9 +185,9 @@
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="writing"
     aria-labelledby="writing-title">
-    <header>
+    <div>
       <h2 class="type-section" id="writing-title">Writing</h2>
-    </header>
+    </div>
     <div class="divide-y divide-neutral-300 md:col-span-4">
       {{ range first 4 (where site.RegularPages.ByDate.Reverse "Section" "writing") }}
       <article class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
@@ -214,9 +214,9 @@
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="technical-scope"
     aria-labelledby="scope-title">
-    <header>
+    <div>
       <h2 class="type-section" id="scope-title">Technical scope</h2>
-    </header>
+    </div>
     <dl class="type-mono m-0 divide-y divide-neutral-300 md:col-span-4">
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Languages</dt>
