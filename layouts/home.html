@@ -78,6 +78,8 @@
           {{ range .details }}<p>{{ . }}</p>{{ end }}
           {{ if eq .company "Motillo AB" }}
           <a class="inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/adwais/">View project</a>
+          {{ else if eq .company "Proximion AB" }}
+          <a class="inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/proximion-visor/">View project</a>
           {{ end }}
         </div>
       </article>
@@ -93,15 +95,18 @@
     <ol class="m-0 list-none divide-y divide-neutral-300 p-0 md:col-span-4">
       {{ range (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByDate.Reverse }}
       <li class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
-        <div class="col-span-4 md:col-span-5">
-          <p class="type-meta mb-2">{{ .Params.year }}</p>
+        <div class="relative col-span-4 md:col-span-5">
+          {{ with .Params.logo }}
+          <img class="pointer-events-none absolute right-0 top-0 size-11 object-contain" src="{{ partial "asset-url.html" . }}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+          {{ end }}
+          <p class="type-meta mb-2 pr-14">{{ .Params.year }}</p>
           {{ if .Params.github_url }}
-          <h3 class="type-title mb-1"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="type-title mb-1 pr-14"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           {{ else }}
           {{ if in .Params.external_url "github.com" }}
-          <h3 class="type-title mb-1"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="type-title mb-1 pr-14"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           {{ else }}
-          <h3 class="type-title mb-1"><a
+          <h3 class="type-title mb-1 pr-14"><a
               class="inline-flex items-baseline gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               href="{{ .Params.external_url | default .RelPermalink }}" {{ with .Params.external_url }}target="_blank"
               rel="noopener noreferrer" {{ end }}><span
@@ -113,15 +118,15 @@
           {{ end }}
           <p class="text-sm italic text-neutral-600">{{ .Params.discipline }}</p>
           {{ if .Params.github_url }}
-          <div class="mt-3 flex flex-wrap items-center gap-4">
+          <div class="mt-3 flex flex-wrap items-center gap-2.5">
             <a class="inline-flex items-center gap-2 rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined text-lg! leading-none" aria-hidden="true">{{ .Params.external_icon | default "play_arrow" }}</span><span>{{ .Params.external_label | default "View interactive demo" }}</span><span class="sr-only"> (opens in new tab)</span></a>
-            <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} source on GitHub"><img class="project-github-icon size-12 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt=""/><span class="sr-only">GitHub (opens in new tab)</span></a>
+            <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} source on GitHub"><img class="project-github-icon size-9 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt=""/><span class="sr-only">GitHub (opens in new tab)</span></a>
             {{ with .Params.api_url }}
-            <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="View API documentation"><img class="project-github-icon size-12 shrink-0" src="{{ partial "asset-url.html" "/assets/img/swagger-api-icon.svg" }}" alt=""/><span class="sr-only">Swagger API documentation (opens in new tab)</span></a>
+            <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="View API documentation"><img class="project-github-icon size-9 shrink-0" src="{{ partial "asset-url.html" "/assets/img/swagger-api-icon.svg" }}" alt=""/><span class="sr-only">Swagger API documentation (opens in new tab)</span></a>
             {{ end }}
           </div>
           {{ else if in .Params.external_url "github.com" }}
-          <a class="mt-3 inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} on GitHub"><img class="project-github-icon size-12 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt=""/><span class="sr-only">GitHub (opens in new tab)</span></a>
+          <a class="mt-3 inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} on GitHub"><img class="project-github-icon size-9 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt=""/><span class="sr-only">GitHub (opens in new tab)</span></a>
           {{ end }}
         </div>
         <p class="col-span-4 md:col-span-7">{{ .Params.summary }}</p>
@@ -130,6 +135,46 @@
           <div class="project-embed" aria-label="{{ .Params.embed_title }}">
             <iframe data-src="{{ .Params.external_url }}" title="{{ .Params.embed_title }}" loading="lazy"></iframe>
             <noscript><iframe src="{{ .Params.external_url }}" title="{{ .Params.embed_title }}"></iframe></noscript>
+          </div>
+        </div>
+        {{ else if .Params.preview_gallery }}
+        <div class="col-span-4 mt-6 md:col-span-12">
+          {{ partial "project-gallery.html" . }}
+        </div>
+        {{ else if .Params.preview_image }}
+        <div class="col-span-4 mt-6 md:col-span-12">
+          <a class="block overflow-hidden border border-neutral-300" href="{{ .RelPermalink }}">
+            <img class="block w-full h-auto" src="{{ partial "asset-url.html" .Params.preview_image }}" alt="{{ .Params.preview_alt | default .Title }}" loading="lazy" decoding="async" fetchpriority="low" />
+          </a>
+        </div>
+        {{ else if .Params.youtube_short }}
+        <div class="col-span-4 mt-6 md:col-span-12">
+          <div class="grid items-center gap-6 border border-neutral-300 bg-neutral-200/40 p-5 md:grid-cols-12 md:gap-8 md:p-8">
+            <div class="mx-auto w-full max-w-[380px] md:col-span-6">
+              <div class="relative aspect-square w-full overflow-hidden border border-neutral-400 bg-black shadow-sm">
+                <iframe
+                  class="absolute inset-0 h-full w-full"
+                  src="https://www.youtube-nocookie.com/embed/{{ .Params.youtube_short }}?rel=0&modestbranding=1"
+                  title="{{ .Title }} video demo"
+                  loading="lazy"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+            <div class="space-y-4 md:col-span-6">
+              <p class="type-meta text-neutral-600">Mobile workflow demo</p>
+              {{ with .Params.short_highlights }}
+              <ul class="m-0 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-800">
+                {{ range . }}<li>{{ . }}</li>{{ end }}
+              </ul>
+              {{ end }}
+              <p class="type-meta pt-1">
+                <a class="inline-flex items-center gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .RelPermalink }}">
+                  <span class="underline decoration-1 underline-offset-3 hover:decoration-2">Read full write-up</span>
+                  <span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">arrow_forward</span>
+                </a>
+              </p>
+            </div>
           </div>
         </div>
         {{ end }}

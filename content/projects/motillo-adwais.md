@@ -10,6 +10,7 @@ external_url: 'https://adwais.marmenlind.com'
 embed_title: 'ADWAIS live demo'
 github_url: 'https://github.com/marmenlind/ADWAIS'
 api_url: 'https://adwais.marmenlind.com/swagger/index.html'
+logo: '/assets/img/logos/adwais.svg'
 featured: true
 weight: 20
 ---

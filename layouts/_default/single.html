@@ -7,7 +7,12 @@
 <article class="mx-auto grid w-full grid-cols-1 max-w-6xl px-5 py-12 md:grid-cols-5 md:gap-x-8 md:px-8 md:py-16 lg:pb-28 xl:px-12">
   <header class="grid grid-cols-1 border-b border-black pb-12 md:col-span-5 md:grid-cols-5 md:gap-x-8">
     <p class="type-meta mb-10 md:col-span-4">{{ with .Date }}{{ .Format "2006-01-02" }}{{ else }}{{ .Params.year }}{{ end }}</p>
-    <h1 class="mb-5 type-page font-sans font-medium tracking-tight md:col-span-4 md:col-start-2">{{ .Title }}</h1>
+    <div class="mb-5 flex items-center justify-between gap-6 md:col-span-4 md:col-start-2">
+      <h1 class="m-0 type-page font-sans font-medium tracking-tight">{{ .Title }}</h1>
+      {{ with .Params.logo }}
+      <img class="size-12 shrink-0 object-contain" src="{{ partial "asset-url.html" . }}" alt="" aria-hidden="true" decoding="async" />
+      {{ end }}
+    </div>
     <p class="type-intro mb-8 md:col-span-4 md:col-start-2">{{ .Description }}</p>
     <dl class="m-0 w-full space-y-2 md:col-span-4 md:col-start-2">
       {{ with .Params.discipline }}

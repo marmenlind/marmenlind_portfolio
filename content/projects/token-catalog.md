@@ -1,208 +1,102 @@
 ---
-title: 'Token Catalog'
+title: 'TokenCatalog'
 slug: 'token-catalog'
-date: 2026-10-11
+date: 2026-11-24
 description: 'Design token catalog, component playground, and motion tools for developers and coding agents.'
-summary: 'Captures and verifies Material Design 3 tokens, publishes data for developers and coding agents, and supplies component examples and browser tools for measuring UI motion.'
+summary: 'Collects and verifies Material Design 3 design tokens, serves them as HTML, Markdown, JSON, and MCP tools, and hosts interactive component playgrounds and client-side motion/token apps.'
 year: '2026'
 discipline: 'Go / Chromium / SQLite / templ / HTMX'
-external_url: 'https://tokencatalog.dev'
-embed_title: 'Token Catalog live preview'
-external_label: 'Visit Token Catalog'
+external_url: 'https://tokencatalog.dev/md3/'
+embed_title: 'TokenCatalog live preview'
+external_label: 'Visit TokenCatalog'
 external_icon: 'open_in_new'
 github_url: 'https://github.com/marmenlind/TokenCatalog'
+logo: '/assets/img/logos/token-catalog.svg'
 featured: true
 ---
 
-<a class="inline-flex items-center gap-1" href="https://tokencatalog.dev" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3">Visit Token Catalog</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>
+<a class="inline-flex items-center gap-1" href="https://tokencatalog.dev/md3/" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3">Visit TokenCatalog</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>
 
-Token Catalog collects design tokens and makes them easier to browse, compare
-and download. [Material Design 3](https://tokencatalog.dev/md3/) is the first
-supported collection.
+TokenCatalog collects design tokens so you can browse, compare, and download them. [Material Design 3](https://tokencatalog.dev/md3/) is the first supported collection.
 
-The goal is fast, direct access to design data for developers and [agents](#use-with-your-agent). Tokens,
-references and settings are available in readable pages and structured responses
-that can be inspected, crawled and fetched with ordinary HTTP clients. Source
-links connect the data to the original design guidance.
+Tokens, references, and context-specific values are available as server-rendered HTML, Markdown, JSON, and read-only MCP tools with no account or JavaScript required. Source links connect every token back to its original design guidance.
 
-<div class="project-embed my-6" aria-label="Token Catalog live preview">
-  <iframe src="https://tokencatalog.dev" title="Token Catalog live preview" loading="lazy"></iframe>
+<div class="project-embed my-6" aria-label="TokenCatalog live preview">
+  <iframe src="https://tokencatalog.dev/md3/" title="TokenCatalog live preview" loading="lazy"></iframe>
 </div>
 
 ## Browse and download
 
-Find tokens by component or style, inspect their references, and filter values
-by platform, theme and other settings. Downloads can include the filtered table,
-all values in a table, a whole component, or the collection.
+Find tokens by component or style, follow their reference chains, and filter values by platform, theme, contrast, or size. Download the filtered rows, a complete table, a component, or the full collection as DTCG JSON, CSS variables, or source JSON. You can also download a standalone component implementation with CSS, example HTML, and required JavaScript.
 
-For example, select a Buttons table, choose a platform and theme, then download
-“This table, with your filters” to export that selection. Broader download
-options include values outside the selected table and filters.
+The change log compares retained captures and records when values were added, removed, or changed across contexts. Incomplete captures are marked as partial.
 
-The change log compares retained captures. It shows added, removed and changed
-values, including changes to individual settings. Dates record when a change
-was observed. Incomplete captures remain marked as partial.
+See [usage](https://github.com/marmenlind/TokenCatalog/blob/main/docs/usage.md) and [API and agent access](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md).
 
-The same data is available through a public JSON API, Markdown responses and
-read-only MCP tools. See [usage](https://github.com/marmenlind/TokenCatalog/blob/main/docs/usage.md) and
-[API and agent access](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md).
+## Component playground and companion tools
 
-## Component playground
+Component pages include interactive playgrounds for variants, sizes, and states, built from CSS generated out of the captured tokens with authored HTML and browser behavior.
 
-Component pages include interactive examples and comparisons of supported
-variants, sizes and states. The examples use CSS bindings generated from the
-captured tokens, with authored HTML, layout and browser behavior where tokens
-do not describe implementation. Theme and contrast controls apply to both the
-site and its examples.
+The [tools page](https://tokencatalog.dev/md3/tools) also hosts three client-side browser apps built with the same Forge components:
 
-The gallery and playground use the same Forge assets. Specimen markup,
-component styling and browser behavior have separate source files; see the
-[component authoring map](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md#component-authoring) to follow a
-component from its example to its token bindings. These components ship with the site and are shared with the motion tools through
-the Forge package in this repository. There is no standalone package release.
-
-## Motion tools
-
-The [tools page](https://tokencatalog.dev/md3/tools) includes two browser apps:
-
-- [Material Motion Lab](https://tokencatalog.dev/tools/motion/) measures UI
-  movement in recordings. Track an object or edge, compare two videos, or compare
-  measurements with Material Design 3 motion curves. A bundled example lets you
-  explore an analysis before importing a video.
-- [Carousel playground](https://tokencatalog.dev/tools/motion-lab/) helps
-  investigate uneven carousel motion after dragging on iOS. Try different
-  implementations on your device and record how they settle.
-
-Material Motion Lab processes videos on your device and saves projects in your
-browser. Download a `.motion` project file to keep a portable copy, including its
-videos and measurements. Videos and projects are not uploaded to the server.
-
-The tools share the catalog's navigation, themes and Forge components. Their
-source lives in [Material Motion Lab](https://github.com/marmenlind/material-motion-lab)
-and [Carousel playground](https://github.com/marmenlind/carousel-motion-lab).
+- [Foundry](https://foundry.tokencatalog.dev) ([source](https://github.com/marmenlind/TokenFoundry)): spreadsheet-like editor for managing DTCG token files and directories.
+- [Material Motion Lab](https://tokencatalog.dev/tools/motion-lab/) ([source](https://github.com/marmenlind/material-motion-lab)): tracks UI movement in local video recordings and compares curves against Material Design 3 motion tokens. Videos and `.motion` projects stay on your device.
+- [Carousel playground](https://tokencatalog.dev/tools/carousel-playground/) ([source](https://github.com/marmenlind/carousel-motion-lab)): tests and records carousel settling behavior across implementations.
 
 ## Use with your agent
 
-[Give this to your agent](https://tokencatalog.dev/md3/for-agents) has a copyable
-prompt, skill install command, and MCP server URL.
+[Give this to your agent](https://tokencatalog.dev/md3/for-agents) has a copyable prompt, skill install command, and MCP URL.
 
-Give your agent this instruction:
+Prompt:
 
-> Use Token Catalog at https://tokencatalog.dev/md3 to find the Material Design 3
-> tokens for this task. Read its agent guide, fetch the relevant component or
-> style, and preserve the token references and selected context.
+> Use TokenCatalog at https://tokencatalog.dev/md3 to find the Material Design 3 tokens for this task. Read its agent guide, fetch the relevant component or style, and preserve the token references and selected context.
 
-For agents that support installable skills:
+Installable skill:
 
 ```sh
 npx skills add marmenlind/TokenCatalog --skill token-catalog
 ```
 
-The installer lets you choose your agent. The [skill](https://github.com/marmenlind/TokenCatalog/blob/main/skills/token-catalog/SKILL.md)
-lives in this repo and reads the current API guide from the site. You do not need
-to clone or run the catalog to use its data.
+Streamable HTTP MCP server (no account or API key):
 
-If your client supports MCP, add `https://tokencatalog.dev/md3/mcp` as a
-Streamable HTTP server. Start with `list_subjects`, then call `get_tokens` with
-the returned kind and slug. No account or API key is required.
-
-Example requests:
-
-- “Find the filled button tokens for Android in the dark theme.”
-- “Compare the corner tokens for cards and dialogs.”
-- “Check which motion token values changed between retained captures.”
-
-See [API and agent access](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md) for setup and data formats.
+- URL: `https://tokencatalog.dev/md3/mcp`
+- Start with `list_subjects`, then call `get_tokens` with the returned kind and slug.
 
 ## Usage
 
-![Token Catalog usage over the last seven days: server requests, downloads, Markdown requests, successful MCP tool calls, and popular subjects](/assets/img/token-catalog/usage.svg)
+![TokenCatalog usage over the last seven days: server requests, downloads, Markdown requests, successful MCP tool calls, and popular subjects](/assets/img/token-catalog/usage.svg)
 
-The graphic updates weekly from retained server request totals, with prefetches
-counted separately.
+Updated weekly from retained server request totals (prefetches counted separately).
 
 ## Performance and access
 
-Pages render on the server with the token data already present in the HTML.
-Reading pages and fetching JSON do not require JavaScript or an account.
-Markdown responses, OpenAPI, discovery files and MCP tools make the same data
-available to different clients. Small assets and deferred scripts keep the
-browser's initial work limited.
-
-The October 11, 2026 [mobile PageSpeed Insights report](https://pagespeed.web.dev/analysis/https-tokencatalog-dev/91lzhrkat6?hl=en&form_factor=mobile)
-scores 100 for performance, accessibility, best practices and SEO, with 4/4
-agentic browsing checks passed. The measured largest contentful paint is 1.2 s,
-with 0 ms total blocking time and no layout shift.
-
-The captured [Is It Agent Ready?](https://isitagentready.com/) check scores 80/100,
-including 100 for discoverability, content and bot access control.
-The remaining three checks concern OAuth/OIDC discovery, protected-resource
-metadata and agent registration. Token Catalog provides public, read-only access
-without accounts or protected APIs, so those authentication features are
-deliberately omitted. The lower score reflects those checks being counted as
-missing even though the discovery and access checks for the public service pass.
+Pages render on the server with token data already in the HTML, and small assets plus deferred scripts keep initial browser work minimal. On mobile PageSpeed Insights (October 11, 2026), the site scored 100 across Performance, Accessibility, Best Practices, and SEO, passing 4/4 agentic browsing checks (1.2 s LCP, 0 ms TBT, 0 CLS).
 
 <a href="https://pagespeed.web.dev/analysis/https-tokencatalog-dev/91lzhrkat6?hl=en&amp;form_factor=mobile"><img src="/assets/img/token-catalog/PageSpeedInsights.png" alt="October 11, 2026 mobile PageSpeed Insights report showing four scores of 100 and 4/4 agentic browsing checks" width="420" /></a>
 <img src="/assets/img/token-catalog/isitagentready.png" alt="Is It Agent Ready report for Token Catalog showing 80/100 overall and 100 for discoverability, content and bot access control" width="420" />
 
-## Repository components
+## Repository layout
 
-The project has three parts in one repository. They share the existing CLI,
-Go module, and deployment.
+One Go module and CLI (`cmd/tokens/`) covers three parts:
 
-| Part | What it does | Source |
+| Part | Responsibility | Source |
 | --- | --- | --- |
 | Source | Captures upstream data, verifies snapshots, compares changes, builds publications, and exports DTCG | [`source/`](https://github.com/marmenlind/TokenCatalog/tree/main/source/) |
-| Catalog | Serves token tables, filters, downloads, history, API and agent interfaces, and usage reports | [`catalog/`](https://github.com/marmenlind/TokenCatalog/tree/main/catalog/) |
-| Forge | Generates CSS and component state bindings, implements browser behavior, and checks the rendered result | [`forge/`](https://github.com/marmenlind/TokenCatalog/tree/main/forge/) |
+| Catalog | Serves token tables, filters, downloads, history, API/MCP interfaces, and usage reports | [`catalog/`](https://github.com/marmenlind/TokenCatalog/tree/main/catalog/) |
+| Forge | Generates CSS and component token bindings, implements browser behavior, and runs conformance checks | [`forge/`](https://github.com/marmenlind/TokenCatalog/tree/main/forge/) |
 
-[`skills/`](https://github.com/marmenlind/TokenCatalog/tree/main/skills/) contains the installable agent skill and the reference used
-by the hosted guide. [`cmd/tokens/`](https://github.com/marmenlind/TokenCatalog/tree/main/cmd/tokens/) provides the shared CLI.
-Deployment configuration remains in [`deploy/`](https://github.com/marmenlind/TokenCatalog/tree/main/deploy/).
+[`skills/`](https://github.com/marmenlind/TokenCatalog/tree/main/skills/) holds the installable agent skill and hosted API guide, and [`deploy/`](https://github.com/marmenlind/TokenCatalog/tree/main/deploy/) holds Docker, systemd, and update scripts. See [architecture](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md) for the data pipeline and component authoring map.
 
-Forge generates the catalog theme and shared components, including buttons,
-cards, chips, fields, menus, and dialogs. See [generated components](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/components.md)
-and [buttons](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/buttons.md) for supported variants, states, and checks.
+## Run locally
 
-## Material Design 3 data pipeline
-
-The capture command opens the reviewed source pages with Chromium and saves
-their token payloads. Snapshot creation bundles those payloads with extracted
-tokens, source URLs, coverage results and SHA-256 checksums. Verification checks
-that the saved files match their checksums and schemas.
-
-Publication compares verified snapshots and builds a SQLite read index, change
-history and JSON downloads. The web server loads a publication at startup and
-uses it for HTML pages, API responses and MCP tools. Its own Material component
-styles also come from the published tokens.
-
-Scheduled updates carry out the same steps, retain a report for each run and
-check the candidate publication before activation. See
-[architecture](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md) for the data flow and
-[scheduled updates](https://github.com/marmenlind/TokenCatalog/blob/main/docs/operations/updates.md) for review and recovery.
-
-## Run the catalog server locally
-
-Build the Go application with Go 1.26 or newer:
+Requires Go 1.26+.
 
 ```sh
 go build -o ./bin/tokens ./cmd/tokens
-```
-
-With an existing publication in `published/`, start the catalog server:
-
-```sh
 ./bin/tokens serve --published published --listen 127.0.0.1:8081
 ```
 
-Open [localhost:8081](http://127.0.0.1:8081) to browse the saved tokens. This starts
-the website and its data endpoints. The [agent access reference](https://github.com/marmenlind/TokenCatalog/blob/main/docs/reference/agents.md)
-explains public-origin configuration for discovery metadata and MCP.
-
-### Create a Material Design 3 publication
-
-For a fresh checkout, install Chrome or Chromium and run these commands before
-starting the server:
+For a fresh checkout (requires Chrome or Chromium), build a Material Design 3 publication first:
 
 ```sh
 ./bin/tokens crawl
@@ -211,54 +105,6 @@ starting the server:
 ./bin/tokens publish
 ```
 
-The crawl fetches Google's source pages and payloads over the network.
-Subsequent server starts use the saved publication. On Windows, build
-`bin/tokens.exe` and use that executable for the same commands.
-
-See [development](https://github.com/marmenlind/TokenCatalog/blob/main/docs/development.md) for tests and template changes, or
-[deployment](https://github.com/marmenlind/TokenCatalog/blob/main/docs/operations/deployment.md) for Docker, scheduled updates and
-usage reports. To use the hosted data from an agent, follow
-[Use with your agent](#use-with-your-agent).
-
-## Supported design systems and source coverage
-
-Material Design 3 is the current collection. Its capture and extraction
-code reads Google's source payloads, and its website theme uses Material tokens.
-Adding another design system requires a source catalog, capture and extraction
-rules, publication mapping, a website theme and source attribution. The
-[development guide](https://github.com/marmenlind/TokenCatalog/blob/main/docs/development.md#other-design-systems) describes those
-integration points.
-
-The Material Design 3 page catalog defines capture coverage. Snapshots retain
-page and payload results, and incomplete captures are marked as partial in the
-change history. Coverage records accompany comparisons so source changes can
-be assessed against the pages captured in each run.
-
-## Documentation
-
-- [Using the catalog](https://github.com/marmenlind/TokenCatalog/blob/main/docs/usage.md)
-- [Developing and contributing](https://github.com/marmenlind/TokenCatalog/blob/main/CONTRIBUTING.md)
-- [Architecture](https://github.com/marmenlind/TokenCatalog/blob/main/docs/architecture.md)
-- [CLI, snapshots and publication](https://github.com/marmenlind/TokenCatalog/blob/main/docs/README.md#reference)
-- [Deployment and recovery](https://github.com/marmenlind/TokenCatalog/blob/main/docs/README.md#operations)
-- [Project history](https://github.com/marmenlind/TokenCatalog/blob/main/docs/history/README.md)
-
 ## License and attribution
 
-Token Catalog engine code and original documentation are licensed under the
-[Business Source License 1.1 (BSL 1.1)](https://github.com/marmenlind/TokenCatalog/blob/main/LICENSE), which converts to the
-[Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0) three years
-after the publication date of each version or commit.
-
-Under the Additional Use Grant, Token Catalog is free to use for all individual
-developers, AI agents, non-commercial entities, and any deployment serving
-publicly available, openly licensed design tokens. Production use and self-hosting
-by any entity to serve, browse, or manage proprietary, internal, or non-open
-corporate design systems is strictly prohibited without a separate commercial agreement.
-
-Material Design 3 data comes from Google and retains its upstream terms.
-Bundled fonts, icons and dependencies retain their own licenses.
-
-Token Catalog is an independent project. See [third-party notices](https://github.com/marmenlind/TokenCatalog/blob/main/THIRD_PARTY_NOTICES.md)
-and [licensing and source attribution](https://github.com/marmenlind/TokenCatalog/blob/main/docs/licensing.md) for the distinction
-between the software engine and the token data it publishes.
+Original code, schemas, and documentation use the [Apache License 2.0](https://github.com/marmenlind/TokenCatalog/blob/main/LICENSE). Material Design 3 data comes from Google and retains its upstream terms. TokenCatalog is an independent project.

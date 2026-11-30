@@ -12,7 +12,8 @@ A summary of my engineering experience:
 
 Projects I’ve made:
 
-- I built [Token Catalog](/projects/token-catalog/), a Go crawling pipeline (“Source”), component compiler (“Forge”), and web service that makes Material Design token data available to developers and coding agents through verified, versioned captures. The catalog’s own styling is based on the actual upstream tokens, compiled by Forge.
+- I built [TokenCatalog](/projects/token-catalog/), a Go crawling pipeline (“Source”), component compiler (“Forge”), and web service that makes Material Design 3 token data available to developers and coding agents through verified, versioned captures.
+- Alongside TokenCatalog, I built [TokenFoundry](/projects/token-foundry/) (a browser-based DTCG token editor with Figma and GitHub sync) and [Material Motion Lab](/projects/material-motion-lab/) (a client-side FFmpeg WASM + OpenCV.js tool for measuring UI animations).
 - I am also developing [Linduistics (WIP)](/projects/linduistics/), an application for comparing pronunciation and word meanings across five Germanic languages.
 
 Broadly interested in systems engineering and performance-oriented engineering:

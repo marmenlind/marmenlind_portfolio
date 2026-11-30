@@ -2,29 +2,60 @@
 title: 'Linduistics (WIP)'
 slug: 'linduistics'
 date: 2026-10-12
-description: 'A work-in-progress application for comparing vocabulary, pronunciation, and meaning across five Germanic languages.'
-summary: 'A work-in-progress application comparing pronunciation and word meanings across five Germanic languages, with text analysis and an interactive language map.'
+description: 'A work-in-progress app for comparing vocabulary, pronunciation, and meaning across five Germanic languages.'
+summary: 'A work-in-progress app for exploring how Swedish, Danish, Norwegian Bokmål, German, and English overlap in vocabulary, pronunciation, and meaning, with a searchable lexicon, text analysis, and an interactive language map.'
 year: '2026 · Work in progress'
 discipline: 'Python / Go / PostgreSQL / React / TypeScript'
+external_url: 'https://github.com/marmenlind/linduistics'
+logo: '/assets/img/logos/linduistics.webp'
+preview_gallery:
+  - src: '/assets/img/linduistics/lexicon-table.webp'
+    alt: 'Linduistics Comparative Lexicon table comparing Swedish and Danish word pairs'
+    caption: 'Comparative Lexicon — Swedish and Danish word pairs'
+  - src: '/assets/img/linduistics/word-detail-gift.webp'
+    alt: 'German Gift vs English gift cognate false friend comparison'
+    caption: 'Etymological lineage — German Gift vs. English gift'
+  - src: '/assets/img/linduistics/text-inspector.webp'
+    alt: 'Linduistics Sentence Analysis view'
+    caption: 'Text Inspector — interlinear breakdown and lexical calques'
+  - src: '/assets/img/linduistics/language-map.webp'
+    alt: 'Linduistics Language Overview with 3D language map'
+    caption: 'Language Overview — 3D language map and pair matrix'
+  - src: '/assets/img/linduistics/pos-treemap.webp'
+    alt: 'Part-of-speech treemap by taxonomy'
+    caption: 'Part-of-speech treemap by taxonomy'
+  - src: '/assets/img/linduistics/games-false-friends.webp'
+    alt: 'Linduistics False Friends Quiz'
+    caption: 'Games — False Friends Quiz with etymology'
 featured: true
 ---
 
-Linduistics is under active development and has no public release yet. It combines a searchable lexicon, text analysis, and language games for comparing vocabulary, pronunciation, and meaning across five Germanic languages.
+<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/linduistics" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a></p>
 
-## Pronunciation and meaning
+Linduistics is a side project I'm working on for exploring how five Germanic languages (Swedish, Danish, Norwegian Bokmål, German, and English) relate to each other in vocabulary, pronunciation, and meaning. It isn't publicly hosted yet, and brings together a searchable lexicon, text analysis, an interactive language map, and a few small language games.
 
-The pronunciation engine uses weighted edit distance, with sound substitution costs based on articulatory features: how and where sounds are produced. A precomputed distance matrix and Numba JIT compilation speed up comparisons, while two-row buffering reduces working memory from quadratic to linear in pronunciation length.
+![Linduistics Comparative Lexicon table comparing Swedish and Danish word pairs](/assets/img/linduistics/lexicon-table.webp)
 
-The dataset pipeline finds candidate word pairs through Wiktionary translation links and similar spellings, then uses multilingual embeddings to match specific word meanings. It retains source references and etymology and records ambiguity when a meaning cannot be uniquely matched.
+## What it does
 
-## Dataset builds and interface
+- **Lexicon and comparisons:** Look up words across the languages to see cognates, false friends, pronunciation similarity, etymology, and source links from Wiktionary.
 
-I refactored the dataset pipeline while preserving the accepted results for 1.6 million word comparisons. Field-level checks compare rebuilt data against that baseline before publication, including scores, classifications, source references, and row order.
+![German Gift vs English gift cognate false friend comparison with Proto-Germanic lineage](/assets/img/linduistics/word-detail-gift.webp)
 
-Completed stages are saved so a failed run can restart without repeating earlier work. Before reusing those outputs, the runner checks hashes of the inputs, code, and output files and confirms that the runtime environment is unchanged. An interrupted stage runs again from its beginning.
+- **Text analysis:** Parse a sentence to inspect cross-lingual matches, lexical calques, and word substitutions across the other languages.
 
-Classification uses the same PostgreSQL REAL conversion as the original pipeline because small rounding differences near a score threshold can change a word pair's category. Applying that conversion before classification preserves the existing results through the refactor.
+![Linduistics Sentence Analysis view showing interlinear breakdown and cross-lingual matches](/assets/img/linduistics/text-inspector.webp)
 
-Comparisons and related lookup tables are published in one PostgreSQL transaction. If any table fails to load, the entire update rolls back, keeping the previous dataset intact.
+- **Language overview and map:** Compare pairwise similarity across all five languages in an interactive 2D/3D language map, pair matrix, and part-of-speech treemap.
 
-The React/TypeScript interface connects to a Go API and Python NLP service. Its interactive 2D/3D map positions languages from pairwise distance data using multidimensional scaling, then refines those positions through iterative stress minimization.
+![Linduistics Language Overview dashboard with 3D language map and phonetic similarity matrix](/assets/img/linduistics/language-map.webp)
+
+![Part-of-speech treemap by taxonomy for Swedish and Danish word pairs](/assets/img/linduistics/pos-treemap.webp)
+
+- **Games:** Five small word games built on the lexicon, including False Friends Quiz, Cognate Grid, Sort the Pairs, Find the Odd Word Out, and Build a Word Family.
+
+![Linduistics False Friends Quiz showing an answered round with etymology](/assets/img/linduistics/games-false-friends.webp)
+
+## How it's built
+
+The dataset is built offline in Python from Wiktionary links, pronunciation similarity scoring, and multilingual embeddings to keep different word senses apart. The app itself runs on PostgreSQL, a Go API, a small Python NLP service, and a React/TypeScript frontend.
