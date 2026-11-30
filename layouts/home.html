@@ -92,7 +92,20 @@
     <div>
       <h2 class="type-section" id="projects-title">Projects</h2>
     </div>
-    <ol class="m-0 list-none divide-y divide-neutral-300 p-0 md:col-span-4">
+    <div class="md:col-span-4">
+      <aside class="mb-8 space-y-3 border-l-2 border-neutral-400 pl-5 text-sm leading-relaxed text-neutral-700">
+        <p class="m-0"><strong class="font-medium text-black">Disclaimer:</strong> If you've already glanced ahead at the projects section, you might have thought to yourself, <em>"Wait, I thought this guy was into systems and backend engineering. Why are the three latest projects seemingly just frontend design?"</em> Fair question, but what's the fun in always taking the straight path? Each of these projects also has a clear reason for <em>why</em> it was built and what real-world utility it brought.</p>
+        <p class="m-0">TokenFoundry, for example, was created to bridge the gap between internal designers, brand ownership, and day-to-day operations with external development teams. Not very glamorous to some, but genuinely neat to have in your toolbox when you're juggling communications and projects across companies, external dev teams you've never spoken to before, brand changes discussed in hallways you weren't standing in because you were in an exam hall struggling with splitting IP subnets (because you didn't study enough while busy with work), and onboarding a non-technical designer who shouldn't have to think about what Webpack and Sass are.</p>
+        <p class="m-0">There's also probably a lot more going on under the surface than you might think. <em>TokenCatalog</em> has its own token ingestion pipeline and "compiler", making it, at least to my knowledge, the most accurate and up-to-date publicly available Material Design 3 web library around.</p>
+        <ul class="m-0 list-none space-y-1.5 pl-0">
+          <li><strong class="font-medium text-black">Confession 1:</strong> How far these projects were pushed has a lot to do with chasing "perfection" and an ever-increasing bar for when something feels "done".</li>
+          <li><strong class="font-medium text-black">Confession 2:</strong> Most of them started with either <em>"There's no way this is how bad it is. People actually work with this?"</em> or <em>"How hard could it be?"</em> (usually both).</li>
+          <li><strong class="font-medium text-black">Confession 3:</strong> They have all thoroughly humbled me and kept me up countless nights wondering, <em>"Why can't I make this better?"</em></li>
+          <li><strong class="font-medium text-black">Confession 4:</strong> Points 2 and 3 together sound a bit stubborn, sure. Really it's just: <em>"I can make this better than what already exists if I put in the work."</em></li>
+        </ul>
+        <p class="m-0 italic text-neutral-600">Write-ups on what drove me to build TokenCatalog and how far you can push a read-only, server-side rendered component catalog are coming soon.</p>
+      </aside>
+      <ol class="m-0 list-none divide-y divide-neutral-300 p-0">
       {{ range (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByDate.Reverse }}
       <li class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
         <div class="relative col-span-4 md:col-span-5">
@@ -180,7 +193,8 @@
         {{ end }}
       </li>
       {{ end }}
-    </ol>
+      </ol>
+    </div>
   </section>
 
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="writing"
