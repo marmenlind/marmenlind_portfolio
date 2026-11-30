@@ -11,6 +11,8 @@ external_label: 'Open Motion Lab'
 external_icon: 'open_in_new'
 github_url: 'https://github.com/marmenlind/material-motion-lab'
 logo: '/assets/img/logos/material-motion-lab.svg'
+og_image: '/assets/img/og/motion-lab.jpg'
+og_image_alt: 'Material Motion Lab workspace tracking UI animation displacement'
 preview_image: '/assets/img/motion-lab/workspace.gif'
 preview_alt: 'Material Motion Lab workspace tracking carousel width displacement against a Material Design 3 reference curve'
 featured: true

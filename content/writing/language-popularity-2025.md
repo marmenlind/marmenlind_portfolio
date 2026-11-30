@@ -4,6 +4,8 @@ date: 2026-08-19
 description: 'An interpretation of JetBrains Research data on language migration, ecosystem turnover, and the JVM.'
 summary: 'What language migration data suggests about Java, Python, TypeScript, Go, Rust, and the JVM ecosystem.'
 tags: ['Programming languages', 'Java', 'JVM', 'JetBrains Research']
+og_image: '/assets/img/og/language-popularity-2025.jpg'
+og_image_alt: 'Programming language adoption and migration dynamics chart (2017–2025)'
 ---
 
 This article is based on [JetBrains Research's analysis of programming-language migration](https://blog.jetbrains.com/research/2026/08/programming-language-migration/). The charts below are from that study but the interpretation below is mine.

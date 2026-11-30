@@ -11,6 +11,8 @@ external_label: 'Open Foundry'
 external_icon: 'open_in_new'
 github_url: 'https://github.com/marmenlind/TokenFoundry'
 logo: '/assets/img/logos/token-foundry.svg'
+og_image: '/assets/img/og/token-foundry.jpg'
+og_image_alt: 'TokenFoundry DTCG design token editor banner'
 preview_image: '/assets/img/token-foundry/TokenFoundry-cover.webp'
 preview_alt: 'TokenFoundry Figma community banner showing the DTCG token editor'
 featured: true

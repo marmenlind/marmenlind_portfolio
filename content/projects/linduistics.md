@@ -8,6 +8,8 @@ year: '2026 · Work in progress'
 discipline: 'Python / Go / PostgreSQL / React / TypeScript'
 external_url: 'https://github.com/marmenlind/linduistics'
 logo: '/assets/img/logos/linduistics.webp'
+og_image: '/assets/img/og/linduistics.jpg'
+og_image_alt: 'Linduistics Comparative Lexicon table comparing Swedish and Danish word pairs'
 preview_gallery:
   - src: '/assets/img/linduistics/lexicon-table.webp'
     alt: 'Linduistics Comparative Lexicon table comparing Swedish and Danish word pairs'

@@ -12,6 +12,8 @@ external_label: 'Visit TokenCatalog'
 external_icon: 'open_in_new'
 github_url: 'https://github.com/marmenlind/TokenCatalog'
 logo: '/assets/img/logos/token-catalog.svg'
+og_image: '/assets/img/og/token-catalog.jpg'
+og_image_alt: 'TokenCatalog landing page with Material Design 3 components and styles'
 featured: true
 ---
 
