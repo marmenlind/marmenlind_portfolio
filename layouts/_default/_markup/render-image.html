@@ -1,1 +1,2 @@
-<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async" />
+{{- $isWide := eq .Title "wide" -}}
+<img src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ if and .Title (not $isWide) }} title="{{ .Title }}"{{ end }}{{ if $isWide }} class="editorial-wide w-full"{{ end }} loading="lazy" decoding="async" />

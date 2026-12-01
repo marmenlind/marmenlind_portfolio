@@ -52,6 +52,12 @@
           <img class="block w-full h-auto" src="{{ partial "asset-url.html" .Params.preview_image }}" alt="{{ .Params.preview_alt | default .Title }}" loading="lazy" decoding="async" fetchpriority="low" />
         </a>
       </div>
+      {{ else if .Params.banner }}
+      <div class="col-span-4 mt-4 md:col-span-12">
+        <a class="block overflow-hidden border border-neutral-400" href="{{ .Params.external_url | default .RelPermalink }}" {{ with .Params.external_url }}target="_blank" rel="noopener noreferrer"{{ end }}>
+          <img class="block w-full aspect-video object-cover" src="{{ partial "asset-url.html" .Params.banner }}" alt="{{ .Params.banner_alt | default .Title }}" loading="lazy" decoding="async" fetchpriority="low" />
+        </a>
+      </div>
       {{ else if .Params.youtube_short }}
       <div class="col-span-4 mt-6 md:col-span-12">
         <div class="grid items-center gap-6 border border-neutral-300 bg-neutral-200/40 p-5 md:grid-cols-12 md:gap-8 md:p-8">

@@ -97,7 +97,7 @@
         <div class="flex flex-col gap-4 border-l-2 border-neutral-400 pl-5 text-sm leading-relaxed text-neutral-700">
           <p class="m-0"><strong class="font-semibold text-black">Disclaimer!</strong> If you've already glanced ahead at the projects section, you might have thought to yourself, "Wait, I thought this guy was into systems and backend engineering. Why are the three latest projects seemingly just frontend design?" Fair question, but what's the fun in always taking the straight path?</p>
           <p class="m-0">TokenFoundry, for example, was created to bridge the gap between internal designers, brand ownership, and day-to-day operations with external development teams. Not very glamorous to some, but very neat to have in your toolbox when you're juggling communications and projects across companies, external devs you've never spoken to in person before, and onboarding a non-technical designer who shouldn't have to think about what Webpack and Sass are.</p>
-          <p class="m-0">There's also probably a lot more going on under the surface than you might think! <em>TokenCatalog</em> has its own token ingestion pipeline and "compiler", making it, at least to my knowledge, the most correct and up to date Material Design 3 library publicly available. Read more <em>here</em> about why I created it.</p>
+          <p class="m-0">There's also probably a lot more going on under the surface than you might think! <em>TokenCatalog</em> has its own token ingestion pipeline and "compiler", making it, at least to my knowledge, the most correct and up to date Material Design 3 library publicly available. Read more <a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="/writing/building-token-catalog/">here</a> about why I created it.</p>
           <p class="m-0">Material Motion Lab was created as a tool to both measure the (often undisclosed) motion curves that Google uses in their component implementations, and as a way to verify my own implementation across different devices and browser engines.</p>
           <ul class="m-0 flex list-none flex-col gap-2 pl-0">
             <li><strong class="font-semibold text-black">Confession 1:</strong> The extent to which the projects were taken also has a lot to do with my self-imposed standards of what I won't feel embarrassed to deploy and an ever-increasing bar for how far I can push something until it's "done".</li>
@@ -217,7 +217,14 @@
                 class="material-symbols-outlined self-center text-base! leading-none"
                 aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span>{{ end }}</a></h3>
         </div>
-        <p class="col-span-4 md:col-span-7">{{ .Params.summary }}</p>
+        <p class="col-span-4 md:col-span-7">{{ .Params.summary | default .Description }}</p>
+        {{ if .Params.banner }}
+        <div class="col-span-4 mt-2 md:col-span-12">
+          <a class="block overflow-hidden border border-neutral-400" href="{{ .Params.external_url | default .RelPermalink }}" {{ with .Params.external_url }}target="_blank" rel="noopener noreferrer"{{ end }}>
+            <img class="block w-full aspect-video object-cover" src="{{ partial "asset-url.html" .Params.banner }}" alt="{{ .Params.banner_alt | default .Title }}" loading="lazy" decoding="async" fetchpriority="low" />
+          </a>
+        </div>
+        {{ end }}
       </article>
       {{ end }}
       <p class="type-meta mt-4"><a

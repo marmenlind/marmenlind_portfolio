@@ -5,8 +5,8 @@
 </div>
 {{ else }}
 <article class="mx-auto grid w-full grid-cols-1 max-w-6xl px-5 py-12 md:grid-cols-5 md:gap-x-8 md:px-8 md:py-16 lg:pb-28 xl:px-12">
-  <header class="grid grid-cols-1 border-b border-black pb-12 md:col-span-5 md:grid-cols-5 md:gap-x-8">
-    <p class="type-meta mb-10 md:col-span-4">{{ with .Date }}{{ .Format "2006-01-02" }}{{ else }}{{ .Params.year }}{{ end }}</p>
+  <header class="grid grid-cols-1 {{ if .Params.banner }}pb-8 md:pb-10{{ else }}border-b border-black pb-12{{ end }} md:col-span-5 md:grid-cols-5 md:gap-x-8">
+    <p class="type-meta {{ if .Params.banner }}mb-6{{ else }}mb-10{{ end }} md:col-span-4">{{ with .Date }}{{ .Format "2006-01-02" }}{{ else }}{{ .Params.year }}{{ end }}</p>
     <div class="mb-5 flex items-center justify-between gap-6 md:col-span-4 md:col-start-2">
       <h1 class="m-0 type-page font-sans font-medium tracking-tight">{{ .Title }}</h1>
       {{ with .Params.logo }}
@@ -23,7 +23,17 @@
       {{ end }}
     </dl>
   </header>
-  <div class="prose type-body prose-neutral max-w-[68ch] pt-14 prose-headings:font-deck prose-headings:font-normal prose-headings:italic prose-headings:text-black prose-h1:font-sans prose-h1:not-italic prose-a:text-black prose-a:decoration-1 prose-a:underline-offset-3 prose-a:hover:decoration-2 prose-blockquote:border-black prose-blockquote:text-black prose-code:font-mono prose-img:border prose-img:border-neutral-400 prose-li:text-black prose-p:text-black prose-strong:text-black prose-pre:rounded-none prose-pre:border prose-pre:border-neutral-400 prose-pre:bg-white prose-pre:font-mono prose-pre:text-black prose-table:font-mono md:col-span-4 md:col-start-2">{{ partial "version-assets.html" .Content }}</div>
+  {{ with .Params.banner }}
+  <figure class="m-0 md:col-span-5">
+    <img
+      class="block w-full aspect-video border border-neutral-400 object-cover"
+      src="{{ partial "asset-url.html" . }}"
+      alt="{{ $.Params.banner_alt | default $.Title }}"
+      decoding="async"
+      fetchpriority="high" />
+  </figure>
+  {{ end }}
+  <div class="prose type-body prose-neutral max-w-none article-body pt-12 md:pt-14 prose-headings:font-deck prose-headings:font-normal prose-headings:italic prose-headings:text-black prose-h1:font-sans prose-h1:not-italic prose-a:text-black prose-a:decoration-1 prose-a:underline-offset-3 prose-a:hover:decoration-2 prose-blockquote:border-black prose-blockquote:text-black prose-code:font-mono prose-img:border prose-img:border-neutral-400 prose-li:text-black prose-p:text-black prose-strong:text-black prose-pre:rounded-none prose-pre:border prose-pre:border-neutral-400 prose-pre:bg-white prose-pre:font-mono prose-pre:text-black prose-table:font-mono md:col-span-4 md:col-start-2">{{ partial "version-assets.html" .Content }}</div>
 </article>
 {{ end }}
 {{ end }}
