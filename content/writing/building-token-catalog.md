@@ -226,7 +226,7 @@ And all of this is just CSS! Of Forge's hand-authored code (26.1k LoC), only ~37
 
 The funny part is that the crawler previously described ended up being less than 10% of the repo's total hand-authored code. *Forge* and *Catalog* took nearly 80%. In the end *Forge* also grew to include a React adapter built on React Aria, dogfooded by the need for a reactive component library in [TokenFoundry](/projects/token-foundry/) (a tool to bridge the gap between internal designers, brand ownership, and day-to-day operations with external development teams). Forge's Go/Templ components and static exports are also used in [Material Motion Lab](/projects/material-motion-lab/), a tool to both measure the (often undisclosed) motion curves that Google uses in their component implementations, and verify my own implementation across different devices and browser engines.
 
-All of that, along with the crawler internals and how far you can push SSR performance on a read-only catalog, is way too much for one post, so I'm saving those for separate write-ups.
+All of that, along with the crawler internals and [how far you can push SSR performance on a read-only catalog](https://github.com/marmenlind/TokenCatalog/blob/main/docs/history/performance-benchmarks.md), is way too much for one post, so I'm saving those for separate write-ups.
 
 ## Tokens still aren't a designer, obviously
 
