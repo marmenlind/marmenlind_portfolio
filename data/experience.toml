@@ -7,6 +7,16 @@ details = [
   'Implemented asynchronous order ingestion with Hangfire and Polly, an Elasticsearch-backed extraction API, and PostgreSQL reporting with historical materialized-view rollups merged with live data. Benchmarked the reporting design using four million simulated orders, reducing representative query time from roughly 330 ms to 20 ms.'
 ]
 
+[roles.endorsement]
+author = 'Sebastian Edman'
+title = 'Head of Design & Development, Motillo'
+avatar = '/assets/img/sebastian-edman-portrait.webp'
+paragraphs = [
+  'Olle completed a KTH industry project with us at Motillo, where he built ADWAIS, a large‑screen e‑commerce analytics and monitoring platform with support for publishing our own content. He clearly exceeded our expectations. His technical foundation is solid, from a well-thought-out React and .NET Core architecture to authentication, background jobs, and observability, and the end result delivered very strongly against the brief.',
+  'Olle is very self‑driven while also taking feedback in a structured, responsive way. When he runs into a problem, he takes ownership and solves it. His client‑side experience from Sevan also gives him a grasp of the bigger picture that is unusual for a developer early in their career.',
+  'We warmly recommend Olle.'
+]
+
 [[roles]]
 company = 'Proximion AB'
 role = 'R&D Software Engineer, University–Industry Project'

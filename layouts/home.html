@@ -82,6 +82,26 @@
           <a class="inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/proximion-visor/">View project</a>
           {{ end }}
         </div>
+        {{ with .endorsement }}
+        {{- $e := . -}}
+        <figure class="col-span-4 m-0 mb-2 flex flex-col gap-5 border-l-2 border-neutral-400 bg-neutral-100/70 p-5 md:col-span-12 md:mt-0 md:mb-4 md:grid md:grid-cols-[148px_1fr] md:items-start md:gap-x-7 md:p-6">
+          <figcaption class="flex items-center gap-3.5 md:flex-col md:items-start md:gap-2.5">
+            {{ with .avatar }}
+            <img class="size-16 shrink-0 rounded-full border border-neutral-300 object-cover md:size-24" src="{{ partial "asset-url.html" . }}" alt="{{ $e.author }}" loading="lazy" decoding="async" />
+            {{ end }}
+            <div class="min-w-0">
+              <p class="m-0 text-sm font-medium text-black">{{ .author }}</p>
+              <p class="m-0 mt-0.5 text-xs italic leading-snug text-balance text-neutral-600">{{ .title }}</p>
+            </div>
+          </figcaption>
+          <blockquote class="m-0 flex max-w-none flex-col gap-3 text-sm leading-relaxed text-pretty break-normal text-neutral-700">
+            {{- $n := len .paragraphs -}}
+            {{- range $i, $p := .paragraphs -}}
+            <p class="m-0">{{ if eq $i 0 }}“{{ end }}{{ $p }}{{ if eq $i (sub $n 1) }}”{{ end }}</p>
+            {{- end -}}
+          </blockquote>
+        </figure>
+        {{ end }}
       </article>
       {{ end }}
     </div>
