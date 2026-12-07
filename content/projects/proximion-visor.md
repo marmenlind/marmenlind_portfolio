@@ -1,12 +1,16 @@
 ---
-title: 'Proximion VISOR Firmware & Host Interface'
+title: 'Proximion VISOR'
 slug: 'proximion-visor'
 date: 2026-01-20
 description: 'Multithreaded C/FreeRTOS firmware, USB binary communication, and host tooling for a 4-channel fiber-optic sensor prototype.'
 summary: 'University–industry R&D project with Proximion AB: multithreaded C/FreeRTOS firmware on RISC-V, deterministic binary communication over USB/virtual COM port, a C#/.NET host interface, and hermetic Docker CI/CD.'
 year: 'Oct 2025 – Jan 2026'
 discipline: 'C / FreeRTOS / RISC-V / C# / .NET / GNU Make / Docker'
+logo: '/assets/img/logos/proximion.webp'
+logo_wide: true
+context_label: 'KTH industry project, Proximion'
 featured: true
+weight: 20
 ---
 
 Built as a selected KTH university–industry R&D project with Proximion AB for a 4-channel fiber-optic (Fiber Bragg Grating) sensor interrogator prototype running on a GD32VF103 RISC-V microcontroller.

@@ -15,7 +15,8 @@ og_image: '/assets/img/og/motion-lab.jpg'
 og_image_alt: 'Material Motion Lab workspace tracking UI animation displacement'
 preview_image: '/assets/img/motion-lab/workspace.gif'
 preview_alt: 'Material Motion Lab workspace tracking carousel width displacement against a Material Design 3 reference curve'
-featured: true
+featured: false
+weight: 32
 ---
 
 <a class="inline-flex items-center gap-1" href="https://tokencatalog.dev/tools/motion-lab/" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3">Open Motion Lab</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>

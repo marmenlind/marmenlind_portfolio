@@ -15,7 +15,8 @@ og_image: '/assets/img/og/token-foundry.jpg'
 og_image_alt: 'TokenFoundry DTCG design token editor banner'
 preview_image: '/assets/img/token-foundry/TokenFoundry-cover.webp'
 preview_alt: 'TokenFoundry Figma community banner showing the DTCG token editor'
-featured: true
+featured: false
+weight: 31
 ---
 
 <a class="inline-flex items-center gap-1" href="https://foundry.lindstruct.com/" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3">Open Foundry</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>

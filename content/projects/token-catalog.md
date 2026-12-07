@@ -12,9 +12,15 @@ external_label: 'Visit TokenCatalog'
 external_icon: 'open_in_new'
 github_url: 'https://github.com/marmenlind/TokenCatalog'
 logo: '/assets/img/logos/token-catalog.svg'
+context_label: 'Token tooling: Started as a personal project, later used at Sevan'
 og_image: '/assets/img/og/token-catalog.jpg'
 og_image_alt: 'TokenCatalog landing page with Material Design 3 components and styles'
 featured: true
+weight: 30
+companion_label: 'Companion tools'
+companion_projects:
+  - 'token-foundry'
+  - 'material-motion-lab'
 ---
 
 <a class="inline-flex items-center gap-1" href="https://tokencatalog.dev/md3/" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3">Visit TokenCatalog</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>

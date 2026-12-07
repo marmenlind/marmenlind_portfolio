@@ -6,8 +6,9 @@ lead: 'Final-year Computer Engineering student at KTH with experience in embedde
 
 A summary of my engineering experience:
 
-- Built a full-stack e-commerce monitoring and analytics platform for Motillo, a software consultancy specializing in e-commerce systems with over 35 client storefronts.
-- Wrote C/FreeRTOS embedded firmware and a PC data visualization tool for fiber-optic sensing systems and hardware at Proximion, the global industry leader in FBGs and fiber-optic sensing systems and a Hexatronic Group subsidiary.
+- Open source: Merged two fixes to LavinMQ, an open-source AMQP broker written in Crystal: cut stream-filtering time by 36-59% and heap allocation by 47-76% on skipped messages ([#2887](https://github.com/cloudamqp/lavinmq/pull/2887)), and fixed topic-exchange routing for keys ending in a dot ([#2871](https://github.com/cloudamqp/lavinmq/pull/2871)).
+- Built a full-stack e-commerce monitoring and analytics platform, and a Litium plugin that exports Elasticsearch data for Motillo.
+- Wrote C/FreeRTOS embedded firmware and a PC data visualization tool for fiber-optic sensing systems and hardware at Proximion.
 - Led development of internal tools (sales catalog/pricelist generator, CRM, dashboards) and built a token-based design system at Sevan (through Dec 2026).
 
 Projects I’ve made:

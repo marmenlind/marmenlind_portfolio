@@ -14,11 +14,11 @@
       </div>
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Current</dt>
-        <dd class="col-span-2 m-0">KTH Computer Engineering · Technical Product Owner at Sevan AB (through Dec 2026)</dd>
+        <dd class="col-span-2 m-0">KTH Computer Engineering <br> Technical Product Owner at Sevan AB (January 2022 – Dec 2026)</dd>
       </div>
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Availability</dt>
-        <dd class="col-span-2 m-0">Internship or thesis project from early 2027</dd>
+        <dd class="col-span-2 m-0">Internship, junior role, or thesis project from early 2027</dd>
       </div>
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Direction</dt>
@@ -30,7 +30,7 @@
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="profile"
     aria-labelledby="profile-title">
     <div>
-      <h2 class="type-section" id="profile-title">Profile</h2>
+      <h2 class="type-section md:sticky md:top-24" id="profile-title">Profile</h2>
     </div>
     <div class="prose prose-neutral max-w-none prose-p:mt-0 prose-p:mb-5 prose-p:text-black md:col-span-4">{{ partial "version-assets.html" .Content }}
     </div>
@@ -39,19 +39,19 @@
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="education"
     aria-labelledby="education-title">
     <div>
-      <h2 class="type-section" id="education-title">Education</h2>
+      <h2 class="type-section md:sticky md:top-24" id="education-title">Education</h2>
     </div>
     <article class="grid grid-cols-4 gap-4 md:col-span-4 md:grid-cols-12 md:gap-6">
       <div class="col-span-4 md:col-span-5">
           <p class="type-meta mb-2">Expected June 2027</p>
         <h3 class="type-title mb-1">KTH Royal Institute of Technology</h3>
-        <p class="text-sm italic text-neutral-600">B.Sc. Computer Engineering</p>
+        <p class="type-meta italic text-neutral-600">B.Sc. Computer Engineering</p>
       </div>
       <div class="col-span-4 md:col-span-7">
         <p>Data structures and algorithms, Operating systems, Networking (all OSI-layers, four courses in total), Databases,
           Network security (graduate level), Microcontrollers (graduate level), Computer architecture/Embedded systems, Distributed systems.</p>
         <h3 class="type-subsection mt-6 mb-2">Certifications</h3>
-        <ul class="m-0 list-none space-y-1 p-0 text-sm">
+        <ul class="type-meta m-0 list-none space-y-1 p-0">
           <li><a class="inline-flex items-center gap-1" href="{{ partial "asset-url.html" "/assets/docs/certifications/CCNA-_Enterprise_Networking-_Security-_and_Automation_certificate_ollemarm-kth-se_53093664-6351-49bc-a456-6be59a7e3370.pdf" }}" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3 hover:decoration-2">CCNA: Enterprise Networking, Security, and Automation</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a></li>
           <li><a class="inline-flex items-center gap-1" href="{{ partial "asset-url.html" "/assets/docs/certifications/CCNA-_Introduction_to_Networks_certificate_ollemarm-kth-se_64ee7620-18a1-4ac8-b0f5-11a7e624891e.pdf" }}" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3 hover:decoration-2">CCNA: Introduction to Networks</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a></li>
           <li><a class="inline-flex items-center gap-1" href="{{ partial "asset-url.html" "/assets/docs/certifications/CCNA-_Switching-_Routing-_and_Wireless_Essentials_certificate_ollemarm-kth-se_26a28b5d-40aa-43b7-b6f1-ba0d174b787e.pdf" }}" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3 hover:decoration-2">CCNA: Switching, Routing, and Wireless Essentials</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a></li>
@@ -64,7 +64,7 @@
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="experience"
     aria-labelledby="experience-title">
     <div>
-      <h2 class="type-section" id="experience-title">Experience</h2>
+      <h2 class="type-section md:sticky md:top-24" id="experience-title">Experience</h2>
     </div>
     <div class="divide-y divide-neutral-300 md:col-span-4">
       {{ range hugo.Data.experience.roles }}
@@ -72,14 +72,14 @@
         <div class="col-span-4 md:col-span-5">
           <p class="type-meta mb-2">{{ .period }}</p>
           <h3 class="type-title mb-1">{{ .company }}</h3>
-          <p class="text-sm italic text-neutral-600">{{ .role }}</p>
+          <p class="type-meta italic text-neutral-600">{{ .role }}</p>
         </div>
         <div class="col-span-4 space-y-3 md:col-span-7">
           {{ range .details }}<p>{{ . }}</p>{{ end }}
           {{ if eq .company "Motillo AB" }}
-          <a class="inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/adwais/">View project</a>
+          <a class="type-meta inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/adwais/">View project</a>
           {{ else if eq .company "Proximion AB" }}
-          <a class="inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/proximion-visor/">View project</a>
+          <a class="type-meta inline-flex items-center rounded-full border border-black px-3 py-1.5 font-mono no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="/projects/proximion-visor/">View project</a>
           {{ end }}
         </div>
         {{ with .endorsement }}
@@ -90,11 +90,11 @@
             <img class="size-16 shrink-0 rounded-full border border-neutral-300 object-cover md:size-24" src="{{ partial "asset-url.html" . }}" alt="{{ $e.author }}" loading="lazy" decoding="async" />
             {{ end }}
             <div class="min-w-0">
-              <p class="m-0 text-sm font-medium text-black">{{ .author }}</p>
-              <p class="m-0 mt-0.5 text-xs italic leading-snug text-balance text-neutral-600">{{ .title }}</p>
+              <p class="type-meta m-0 font-medium text-black">{{ .author }}</p>
+              <p class="type-meta m-0 mt-0.5 italic text-balance text-neutral-600">{{ .title }}</p>
             </div>
           </figcaption>
-          <blockquote class="m-0 flex max-w-none flex-col gap-3 text-sm leading-relaxed text-pretty break-normal text-neutral-700">
+          <blockquote class="type-meta m-0 flex max-w-none flex-col gap-3 text-pretty break-normal text-neutral-700">
             {{- $n := len .paragraphs -}}
             {{- range $i, $p := .paragraphs -}}
             <p class="m-0">{{ if eq $i 0 }}“{{ end }}{{ $p }}{{ if eq $i (sub $n 1) }}”{{ end }}</p>
@@ -110,37 +110,35 @@
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="projects"
     aria-labelledby="projects-title">
     <div>
-      <h2 class="type-section" id="projects-title">Projects</h2>
+      <h2 class="type-section md:sticky md:top-24" id="projects-title">Projects</h2>
     </div>
     <div class="md:col-span-4">
-      <div class="mb-4 border-b border-neutral-300 pb-8">
-        <div class="flex flex-col gap-4 border-l-2 border-neutral-400 pl-5 text-sm leading-relaxed text-neutral-700">
-          <p class="m-0"><strong class="font-semibold text-black">Disclaimer!</strong> If you've already glanced ahead at the projects section, you might have thought to yourself, "Wait, I thought this guy was into systems and backend engineering. Why are the three latest projects seemingly just frontend design?" Fair question, but what's the fun in always taking the straight path?</p>
-          <p class="m-0">TokenFoundry, for example, was created to bridge the gap between internal designers, brand ownership, and day-to-day operations with external development teams. Not very glamorous to some, but very neat to have in your toolbox when you're juggling communications and projects across companies, external devs you've never spoken to in person before, and onboarding a non-technical designer who shouldn't have to think about what Webpack and Sass are.</p>
-          <p class="m-0">There's also probably a lot more going on under the surface than you might think! <em>TokenCatalog</em> has its own token ingestion pipeline and "compiler", making it, at least to my knowledge, the most correct and up to date Material Design 3 library publicly available. Read more <a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="/writing/building-token-catalog/">here</a> about why I created it.</p>
-          <p class="m-0">Material Motion Lab was created as a tool to both measure the (often undisclosed) motion curves that Google uses in their component implementations, and as a way to verify my own implementation across different devices and browser engines.</p>
-          <ul class="m-0 flex list-none flex-col gap-2 pl-0">
-            <li><strong class="font-semibold text-black">Confession 1:</strong> The extent to which the projects were taken also has a lot to do with my self-imposed standards of what I won't feel embarrassed to deploy and an ever-increasing bar for how far I can push something until it's "done".</li>
-            <li><strong class="font-semibold text-black">Confession 2:</strong> Most of these projects more or less started with either the thought of, or a combination of: "Dude, there's no way this is how bad it is. People work with this?" and "How hard could it be? lol".</li>
-          </ul>
-          <p class="m-0">If you want to see how far you can push a read-only website that only delivers server-side rendered component catalogs, you can read more <a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="https://github.com/marmenlind/TokenCatalog/blob/main/docs/history/performance-benchmarks.md" target="_blank" rel="noopener noreferrer">here</a>.</p>
-        </div>
-      </div>
       <ol class="m-0 list-none divide-y divide-neutral-300 p-0">
-      {{ range (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByDate.Reverse }}
+      {{ range (where (where site.RegularPages "Section" "projects") "Params.featured" true).ByWeight }}
+      {{- $project := . -}}
       <li class="grid grid-cols-4 gap-4 py-5 md:grid-cols-12 md:gap-6">
         <div class="relative col-span-4 md:col-span-5">
+          {{- $hasSquareLogo := and .Params.logo (not .Params.logo_wide) -}}
+          {{ if .Params.logo_wide }}
+          <div class="mb-2 flex items-center justify-between gap-4">
+            <p class="type-meta m-0">{{ .Params.year }}</p>
+            {{ with .Params.logo }}
+            <img class="h-6 w-auto max-w-28 shrink-0 object-contain" src="{{ partial "asset-url.html" . }}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+            {{ end }}
+          </div>
+          {{ else }}
           {{ with .Params.logo }}
           <img class="pointer-events-none absolute right-0 top-0 size-11 object-contain" src="{{ partial "asset-url.html" . }}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
           {{ end }}
-          <p class="type-meta mb-2 pr-14">{{ .Params.year }}</p>
+          <p class="type-meta mb-2{{ if $hasSquareLogo }} pr-14{{ end }}">{{ .Params.year }}</p>
+          {{ end }}
           {{ if .Params.github_url }}
-          <h3 class="type-title mb-1 pr-14"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="type-title mb-1{{ if $hasSquareLogo }} pr-14{{ end }}"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           {{ else }}
           {{ if in .Params.external_url "github.com" }}
-          <h3 class="type-title mb-1 pr-14"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <h3 class="type-title mb-1{{ if $hasSquareLogo }} pr-14{{ end }}"><a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           {{ else }}
-          <h3 class="type-title mb-1 pr-14"><a
+          <h3 class="type-title mb-1{{ if $hasSquareLogo }} pr-14{{ end }}"><a
               class="inline-flex items-baseline gap-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
               href="{{ .Params.external_url | default .RelPermalink }}" {{ with .Params.external_url }}target="_blank"
               rel="noopener noreferrer" {{ end }}><span
@@ -150,10 +148,10 @@
                 aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span>{{ end }}{{ end }}</a></h3>
           {{ end }}
           {{ end }}
-          <p class="text-sm italic text-neutral-600">{{ .Params.discipline }}</p>
+          <p class="type-meta italic text-neutral-600">{{ .Params.discipline }}</p>
           {{ if .Params.github_url }}
           <div class="mt-3 flex flex-wrap items-center gap-2.5">
-            <a class="inline-flex items-center gap-2 rounded-full border border-black px-3 py-1.5 font-mono text-sm no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined text-lg! leading-none" aria-hidden="true">{{ .Params.external_icon | default "play_arrow" }}</span><span>{{ .Params.external_label | default "View interactive demo" }}</span><span class="sr-only"> (opens in new tab)</span></a>
+            <a class="type-meta inline-flex items-center gap-2 rounded-full border border-black px-3 py-1.5 font-mono no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined text-lg! leading-none" aria-hidden="true">{{ .Params.external_icon | default "play_arrow" }}</span><span>{{ .Params.external_label | default "View interactive demo" }}</span><span class="sr-only"> (opens in new tab)</span></a>
             <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} source on GitHub"><img class="project-github-icon size-9 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt=""/><span class="sr-only">GitHub (opens in new tab)</span></a>
             {{ with .Params.api_url }}
             <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="View API documentation"><img class="project-github-icon size-9 shrink-0" src="{{ partial "asset-url.html" "/assets/img/swagger-api-icon.svg" }}" alt=""/><span class="sr-only">Swagger API documentation (opens in new tab)</span></a>
@@ -163,7 +161,12 @@
           <a class="mt-3 inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ .Params.external_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ .Title }} on GitHub"><img class="project-github-icon size-9 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt=""/><span class="sr-only">GitHub (opens in new tab)</span></a>
           {{ end }}
         </div>
-        <p class="col-span-4 md:col-span-7">{{ .Params.summary }}</p>
+        <div class="col-span-4 md:col-span-7">
+          {{ with .Params.context_label }}
+          <p class="type-meta mb-2 text-neutral-600">{{ . }}</p>
+          {{ end }}
+          <p>{{ .Params.summary }}</p>
+        </div>
         {{ if .Params.embed_title }}
         <div class="col-span-4 mt-6 md:col-span-12">
           <div class="project-embed" aria-label="{{ .Params.embed_title }}">
@@ -198,7 +201,7 @@
             <div class="space-y-4 md:col-span-6">
               <p class="type-meta text-neutral-600">Mobile workflow demo</p>
               {{ with .Params.short_highlights }}
-              <ul class="m-0 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-neutral-800">
+              <ul class="type-meta m-0 list-disc space-y-2.5 pl-5 text-neutral-800">
                 {{ range . }}<li>{{ . }}</li>{{ end }}
               </ul>
               {{ end }}
@@ -212,6 +215,51 @@
           </div>
         </div>
         {{ end }}
+        {{ with $project.Params.companion_projects }}
+        <div class="col-span-4 -mt-1 pb-3 md:col-span-12 md:-mt-2">
+          <p class="type-meta mb-2.5 text-neutral-600">{{ $project.Params.companion_label | default "Related tools" }}</p>
+          <ul class="m-0 list-none space-y-4 p-0">
+            {{- range . -}}
+            {{- with site.GetPage (printf "/projects/%s" .) -}}
+            {{- $sub := . -}}
+            <li class="grid grid-cols-4 gap-3 md:grid-cols-12 md:items-start md:gap-6">
+              <div class="col-span-4 md:col-span-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <h4 class="type-subsection m-0">
+                      <a class="underline decoration-1 decoration-neutral-400 underline-offset-4 hover:decoration-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ $sub.RelPermalink }}">{{ $sub.Title }}</a>
+                    </h4>
+                    <p class="type-meta mt-0.5 italic text-neutral-600">{{ $sub.Params.discipline }}</p>
+                  </div>
+                  {{ with $sub.Params.logo }}
+                  <img class="size-7 shrink-0 object-contain" src="{{ partial "asset-url.html" . }}" alt="" aria-hidden="true" loading="lazy" decoding="async" />
+                  {{ end }}
+                </div>
+                {{ if or $sub.Params.external_url $sub.Params.github_url }}
+                <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                  {{ with $sub.Params.external_url }}
+                  <a class="type-meta inline-flex items-center gap-1.5 rounded-full border border-neutral-800 px-2.5 py-1 font-mono no-underline hover:border-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ . }}" target="_blank" rel="noopener noreferrer">
+                    <span class="material-symbols-outlined text-sm! leading-none" aria-hidden="true">{{ $sub.Params.external_icon | default "open_in_new" }}</span>
+                    <span>{{ $sub.Params.external_label | default "Open" }}</span>
+                    <span class="sr-only"> (opens in new tab)</span>
+                  </a>
+                  {{ end }}
+                  {{ with $sub.Params.github_url }}
+                  <a class="inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black" href="{{ . }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ $sub.Title }} source on GitHub">
+                    <img class="project-github-icon size-7 shrink-0" src="{{ partial "asset-url.html" "/assets/img/github-invertocat.svg" }}" alt="" />
+                    <span class="sr-only">GitHub (opens in new tab)</span>
+                  </a>
+                  {{ end }}
+                </div>
+                {{ end }}
+              </div>
+              <p class="type-meta col-span-4 m-0 text-neutral-800 md:col-span-7">{{ $sub.Params.companion_summary | default $sub.Params.summary }}</p>
+            </li>
+            {{- end -}}
+            {{- end -}}
+          </ul>
+        </div>
+        {{ end }}
       </li>
       {{ end }}
       </ol>
@@ -221,7 +269,7 @@
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="writing"
     aria-labelledby="writing-title">
     <div>
-      <h2 class="type-section" id="writing-title">Writing</h2>
+      <h2 class="type-section md:sticky md:top-24" id="writing-title">Writing</h2>
     </div>
     <div class="divide-y divide-neutral-300 md:col-span-4">
       {{ range first 4 (where site.RegularPages.ByDate.Reverse "Section" "writing") }}
@@ -257,16 +305,16 @@
   <section class="grid gap-6 border-t border-black py-10 md:grid-cols-5 md:gap-8 md:pb-20" id="technical-scope"
     aria-labelledby="scope-title">
     <div>
-      <h2 class="type-section" id="scope-title">Technical scope</h2>
+      <h2 class="type-section md:sticky md:top-24" id="scope-title">Technical scope</h2>
     </div>
     <dl class="type-mono m-0 divide-y divide-neutral-300 md:col-span-4">
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Languages</dt>
-        <dd class="col-span-2 m-0">C, C++, Java, Go, Python, TypeScript, C#</dd>
+        <dd class="col-span-2 m-0">C, Java, Go, Python, TypeScript, C#, Crystal</dd>
       </div>
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Systems &amp; Infrastructure</dt>
-        <dd class="col-span-2 m-0">Linux, FreeRTOS, RISC-V, Docker, CI/CD, Microservices, Distributed Systems</dd>
+        <dd class="col-span-2 m-0">Linux, FreeRTOS, RISC-V, Docker, CI/CD, Distributed Systems</dd>
       </div>
       <div class="grid grid-cols-3 gap-4 py-2.5">
         <dt>Web &amp; Data</dt>

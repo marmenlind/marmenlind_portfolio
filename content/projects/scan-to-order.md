@@ -5,8 +5,8 @@ description: 'Android proof of concept for barcode-driven B2B ordering.'
 summary: 'Android proof of concept for barcode-driven B2B ordering, integrating ML Kit scanning with product lookup, order handling, and synchronization.'
 year: 'November 2025'
 discipline: 'Kotlin / Android / Firestore / REST'
-featured: true
-weight: 10
+featured: false
+weight: 90
 external_url: 'https://github.com/marmenlind/Scan2Go_PoC'
 youtube_short: '-f4jlpWfxGo'
 short_highlights:

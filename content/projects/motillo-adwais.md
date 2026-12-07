@@ -10,9 +10,11 @@ external_url: 'https://adwais.marmenlind.com'
 embed_title: 'ADWAIS live demo'
 github_url: 'https://github.com/marmenlind/ADWAIS'
 api_url: 'https://adwais.marmenlind.com/swagger/index.html'
-logo: '/assets/img/logos/adwais.svg'
+logo: '/assets/img/logos/motillo.svg'
+logo_wide: true
+context_label: 'KTH industry project, Motillo'
 featured: true
-weight: 20
+weight: 10
 ---
 
 A multi-organization platform for e-commerce analytics, endpoint monitoring, and team communication.
@@ -26,7 +28,7 @@ A multi-organization platform for e-commerce analytics, endpoint monitoring, and
 </div>
 
 <figure class="not-prose mt-5 mb-10 flex flex-col gap-4 border-l-2 border-neutral-400 bg-neutral-100/70 p-5 md:mt-6 md:mb-12 md:p-6">
-  <blockquote class="m-0 flex flex-col gap-3 text-sm leading-relaxed text-pretty break-normal text-neutral-700">
+  <blockquote class="type-meta m-0 flex flex-col gap-3 text-pretty break-normal text-neutral-700">
     <p class="m-0">“Olle completed a KTH industry project with us at Motillo, where he built ADWAIS, a large‑screen e‑commerce analytics and monitoring platform with support for publishing our own content. He clearly exceeded our expectations. His technical foundation is solid, from a well-thought-out React and .NET Core architecture to authentication, background jobs, and observability, and the end result delivered very strongly against the brief.</p>
     <p class="m-0">Olle is very self‑driven while also taking feedback in a structured, responsive way. When he runs into a problem, he takes ownership and solves it. His client‑side experience from Sevan also gives him a grasp of the bigger picture that is unusual for a developer early in their career.</p>
     <p class="m-0">We warmly recommend Olle.”</p>
@@ -34,8 +36,8 @@ A multi-organization platform for e-commerce analytics, endpoint monitoring, and
   <figcaption class="flex items-center gap-3.5 pt-1">
     <img class="size-14 shrink-0 rounded-full border border-neutral-300 object-cover" src="/assets/img/sebastian-edman-portrait.webp" alt="Sebastian Edman" loading="lazy" decoding="async" />
     <div class="min-w-0">
-      <p class="m-0 text-sm font-medium text-black">Sebastian Edman</p>
-      <p class="m-0 mt-0.5 text-xs italic leading-snug text-balance text-neutral-600">Head of Design &amp; Development, Motillo</p>
+      <p class="type-meta m-0 font-medium text-black">Sebastian Edman</p>
+      <p class="type-meta m-0 mt-0.5 italic text-balance text-neutral-600">Head of Design &amp; Development, Motillo</p>
     </div>
   </figcaption>
 </figure>

@@ -57,7 +57,8 @@
   }
 
   .personal-name,
-  .type-page.personal-name {
+  .type-page.personal-name,
+  .type-title.personal-name {
     font-family: "Tiempos Headline", Georgia, serif;
     font-weight: 400;
     letter-spacing: normal;
@@ -223,6 +224,7 @@
   line-height: var(--type-body-leading);
 
   :where(h1):not(:where(.not-prose, .not-prose *)) {
+    font-size: var(--type-page-size);
     line-height: var(--type-page-leading);
   }
 

@@ -10,6 +10,7 @@
     "preview": "hugo server -D --renderToMemory --disableLiveReload --minify",
     "subset:fonts": "python scripts/subset_fonts.py",
     "subset:fonts:noto": "python scripts/subset_noto_fonts.py",
+    "lint:css": "node scripts/lint-tailwind.mjs",
     "build": "pnpm css && hugo --gc --minify --cleanDestinationDir"
   },
   "devDependencies": {

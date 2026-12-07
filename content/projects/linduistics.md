@@ -4,10 +4,11 @@ slug: 'linduistics'
 date: 2026-10-12
 description: 'A work-in-progress app for comparing vocabulary, pronunciation, and meaning across five Germanic languages.'
 summary: 'A work-in-progress app for exploring how Swedish, Danish, Norwegian Bokmål, German, and English overlap in vocabulary, pronunciation, and meaning, with a searchable lexicon, text analysis, and an interactive language map.'
-year: '2026 · Work in progress'
+year: '2026 – Work in progress'
 discipline: 'Python / Go / PostgreSQL / React / TypeScript'
 external_url: 'https://github.com/marmenlind/linduistics'
 logo: '/assets/img/logos/linduistics.webp'
+context_label: 'Personal'
 og_image: '/assets/img/og/linduistics.jpg'
 og_image_alt: 'Linduistics Comparative Lexicon table comparing Swedish and Danish word pairs'
 preview_gallery:
@@ -30,6 +31,7 @@ preview_gallery:
     alt: 'Linduistics False Friends Quiz'
     caption: 'Games — False Friends Quiz with etymology'
 featured: true
+weight: 40
 ---
 
 <p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/linduistics" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a></p>
