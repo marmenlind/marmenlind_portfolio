@@ -7,7 +7,9 @@ summary: 'Collects and verifies Material Design 3 design tokens, serves them as 
 year: '2026'
 discipline: 'Go / Chromium / SQLite / templ / HTMX'
 external_url: 'https://tokencatalog.dev/md3/'
-embed_title: 'TokenCatalog live preview'
+preview_image: '/assets/img/token-catalog/usage.svg'
+preview_alt: 'TokenCatalog monthly usage: visits, page views, estimated tokens shared, daily requests, popular resources, and MCP tool calls'
+preview_rounded: true
 external_label: 'Visit TokenCatalog'
 external_icon: 'open_in_new'
 github_url: 'https://github.com/marmenlind/TokenCatalog'
@@ -72,7 +74,7 @@ Streamable HTTP MCP server (no account or API key):
 
 ## Usage
 
-![TokenCatalog usage over the last seven days: server requests, downloads, Markdown requests, successful MCP tool calls, and popular subjects](/assets/img/token-catalog/usage.svg)
+![TokenCatalog usage over the last thirty days: server requests, downloads, Markdown requests, successful MCP tool calls, and popular subjects](/assets/img/token-catalog/usage.svg)
 
 Updated weekly from retained server request totals (prefetches counted separately).
 

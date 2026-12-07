@@ -64,7 +64,7 @@
       </div>
       {{ else if .Params.preview_image }}
       <div class="col-span-4 mt-6 md:col-span-12">
-        <a class="block overflow-hidden border border-neutral-300" href="{{ .RelPermalink }}">
+        <a class="block overflow-hidden {{ if .Params.preview_rounded }}rounded-xl sm:rounded-2xl lg:rounded-3xl {{ end }}border border-neutral-300" href="{{ .RelPermalink }}">
           <img class="block w-full h-auto" src="{{ partial "asset-url.html" .Params.preview_image }}" alt="{{ .Params.preview_alt | default .Title }}" loading="lazy" decoding="async" fetchpriority="low" />
         </a>
       </div>
