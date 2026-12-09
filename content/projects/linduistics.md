@@ -34,7 +34,7 @@ featured: true
 weight: 40
 ---
 
-<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/linduistics" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a></p>
+<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/linduistics" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a></p>
 
 Linduistics is a side project I'm working on for exploring how five Germanic languages (Swedish, Danish, Norwegian Bokmål, German, and English) relate to each other in vocabulary, pronunciation, and meaning. It isn't publicly hosted yet, and brings together a searchable lexicon, text analysis, an interactive language map, and a few small language games.
 

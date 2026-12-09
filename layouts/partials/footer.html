@@ -3,7 +3,7 @@
     <p>Olle Marmenlind / Stockholm, Sweden</p>
     <nav class="flex gap-4 md:justify-self-end" aria-label="Contact links">
       <a class="underline decoration-1 underline-offset-3 hover:decoration-2" href="mailto:{{ site.Params.email }}">Email</a>
-      <a class="underline decoration-1 underline-offset-3 hover:decoration-2" href="{{ site.Params.github }}" rel="me">GitHub</a>
+      <a class="inline-flex items-center gap-1 no-underline" href="{{ site.Params.github }}" target="_blank" rel="me noopener noreferrer"><span class="underline decoration-1 underline-offset-3 hover:decoration-2">GitHub</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>
     </nav>
   </div>
 </footer>

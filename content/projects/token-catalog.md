@@ -82,7 +82,7 @@ Updated weekly from retained server request totals (prefetches counted separatel
 
 Pages render on the server with token data already in the HTML, and small assets plus deferred scripts keep initial browser work minimal. On mobile PageSpeed Insights (October 11, 2026), the site scored 100 across Performance, Accessibility, Best Practices, and SEO, passing 4/4 agentic browsing checks (1.2 s LCP, 0 ms TBT, 0 CLS).
 
-<a href="https://pagespeed.web.dev/analysis/https-tokencatalog-dev/91lzhrkat6?hl=en&amp;form_factor=mobile"><img src="/assets/img/token-catalog/PageSpeedInsights.png" alt="October 11, 2026 mobile PageSpeed Insights report showing four scores of 100 and 4/4 agentic browsing checks" width="420" /></a>
+<a class="inline-flex items-end gap-1" href="https://pagespeed.web.dev/analysis/https-tokencatalog-dev/91lzhrkat6?hl=en&amp;form_factor=mobile" target="_blank" rel="noopener noreferrer"><img src="/assets/img/token-catalog/PageSpeedInsights.png" alt="October 11, 2026 mobile PageSpeed Insights report showing four scores of 100 and 4/4 agentic browsing checks" width="420" /><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a>
 <img src="/assets/img/token-catalog/isitagentready.png" alt="Is It Agent Ready report for Token Catalog showing 80/100 overall and 100 for discoverability, content and bot access control" width="420" />
 
 ## Repository layout

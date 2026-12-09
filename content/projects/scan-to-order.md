@@ -15,7 +15,7 @@ short_highlights:
   - 'Retrofit fallback to the OpenFoodFacts API when a scanned product is missing from the catalog.'
 ---
 
-<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/Scan2Go_PoC" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="sr-only"> (opens in new tab)</span></a></p>
+<p class="project-links flex flex-wrap gap-4"><a class="inline-flex items-center gap-2 no-underline" href="https://github.com/marmenlind/Scan2Go_PoC" target="_blank" rel="noopener noreferrer"><img class="project-github-icon size-8" src="/assets/img/github-invertocat.svg" alt=""/> <span class="underline decoration-1 underline-offset-3">GitHub repository</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a></p>
 
 As the final project in the "Mobile Applications" course, I developed a native Android application (proof of concept) that ports Sevan's existing B2B platform to a mobile environment.
 
@@ -33,7 +33,7 @@ The app is built in Kotlin with Jetpack Compose and uses a serverless Firebase a
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
       allowfullscreen></iframe>
   </div>
-  <p class="type-meta mt-2"><a href="https://youtube.com/shorts/-f4jlpWfxGo" target="_blank" rel="noopener noreferrer">Watch on YouTube</a></p>
+  <p class="type-meta mt-2"><a class="inline-flex items-center gap-1" href="https://youtube.com/shorts/-f4jlpWfxGo" target="_blank" rel="noopener noreferrer"><span class="underline decoration-1 underline-offset-3">Watch on YouTube</span><span class="material-symbols-outlined text-base! leading-none" aria-hidden="true">open_in_new</span><span class="sr-only"> (opens in new tab)</span></a></p>
 </div>
 
 ## For whom?
