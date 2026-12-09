@@ -3,7 +3,7 @@ title: 'Linduistics (WIP)'
 slug: 'linduistics'
 date: 2026-10-12
 description: 'A work-in-progress app for comparing vocabulary, pronunciation, and meaning across five Germanic languages.'
-summary: 'A work-in-progress app for exploring how Swedish, Danish, Norwegian Bokmål, German, and English overlap in vocabulary, pronunciation, and meaning, with a searchable lexicon, text analysis, and an interactive language map.'
+summary: 'A work-in-progress app for exploring how Swedish, Danish, Norwegian Bokmål, German, and English overlap in vocabulary, pronunciation, and meaning, with a searchable lexicon, text analysis, and an interactive language map.<br>The dataset is built offline in Python from Wiktionary links, pronunciation similarity scoring, and multilingual embeddings to keep different word senses apart.'
 year: '2026 – Work in progress'
 discipline: 'Python / Go / PostgreSQL / React / TypeScript'
 external_url: 'https://github.com/marmenlind/linduistics'

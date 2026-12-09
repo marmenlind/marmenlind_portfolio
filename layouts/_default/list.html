@@ -50,7 +50,7 @@
         {{ with .Params.context_label }}
         <p class="type-meta mb-2 text-end text-neutral-600">{{ . }}</p>
         {{ end }}
-        <p>{{ .Params.summary | default .Description }}</p>
+      <p>{{ (.Params.summary | default .Description) | safeHTML }}</p>
       </div>
       {{ if .Params.embed_title }}
       <div class="col-span-4 mt-6 md:col-span-12">
