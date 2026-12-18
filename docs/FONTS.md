@@ -1,125 +1,89 @@
 # Typography & Font Optimization Guide
 
-This project uses custom self-hosted typefaces alongside modern system monospace fonts to achieve a refined editorial aesthetic with ultra-fast page load times.
+All active fonts are self-hosted as `.woff2` files under `static/assets/fonts/` and declared in `assets/css/main.css` with `font-display: block`. External font requests (`fonts.googleapis.com` and `fonts.gstatic.com`) and `font-display: swap` are rejected by `scripts/check_asset_versions.py`.
 
----
+## Active Font Families
 
-## Font Family Overview
-
-| CSS Variable | Family | Source | Role |
+| CSS Token / Selector | Family (Fallback) | Directory | Role |
 | :--- | :--- | :--- | :--- |
-| `--font-sans` | **Roslindale Display** | Self-hosted (`.woff2`) | Page titles, major H1 headings |
-| `--font-deck` | **Roslindale Deck** | Self-hosted (`.woff2`) | Intro text, section headers, navbar title |
-| `--font-serif` | **Roslindale Text** | Self-hosted (`.woff2`) | Long-form body copy, articles, descriptions |
-| `--font-mono` | **SF Mono / ui-monospace** | System font stack | Code snippets, technical metadata, labels |
+| `--font-display`, `--font-body`, `--font-heading` (aliased by `--font-sans`, `--font-serif`, `--font-deck`) | **Noto Sans** (`Arial, sans-serif`) | `static/assets/fonts/noto-sans-subset/` | Body copy, headings, metadata, and UI |
+| `--font-mono` | **Noto Sans Mono** (`ui-monospace, monospace`) | `static/assets/fonts/noto-sans-subset/` | Code, tables, pill labels, and `.type-mono` |
+| `.personal-name` | **Tiempos Headline** (`Georgia, serif`) | `static/assets/fonts/tiempos-subset/` | Author name in the header and homepage `<h1>` |
+| `.material-symbols-outlined` | **Material Symbols Outlined** | `static/assets/fonts/material-symbols/` | UI icons via ligatures (`font-feature-settings: "liga"`) |
 
----
+## Active Font Files
 
-## Self-Hosted Roslindale Fonts
+The 8 files below are declared with `@font-face` in `assets/css/main.css` (paths relative to `static/assets/fonts/`):
 
-The active fonts served to browsers are stored in `static/assets/fonts/`.
-
-### Active Font Files & Sizes
-
-| File | Weight / Style | Original Size | Subsetted Size | Savings |
+| File | Weight / Style | Source Size | Served Size | Savings |
 | :--- | :--- | :--- | :--- | :--- |
-| `RoslindaleDisplay-Medium-Edu.woff2` | Medium (500) | 64.9 KB | **37.3 KB** | **-42.6%** |
-| `RoslindaleDisplay-Light-Edu.woff2` | Light (300) | 64.2 KB | **37.0 KB** | **-42.4%** |
-| `RoslindaleDeckNarrow-Regular-Edu.woff2` | Regular (400) | 65.7 KB | **37.5 KB** | **-42.9%** |
-| `RoslindaleText-Regular-Edu.woff2` | Regular (400) | 60.9 KB | **32.8 KB** | **-46.1%** |
-| `RoslindaleText-Italic-Edu.woff2` | Italic (300) | 65.4 KB | **35.9 KB** | **-45.1%** |
-| `RoslindaleText-SemiBold-Edu.woff2` | SemiBold (600) | 63.9 KB | **34.8 KB** | **-45.6%** |
-| `RoslindaleText-Bold-Edu.woff2` | Bold (700) | 61.8 KB | **32.8 KB** | **-46.9%** |
-| **Total Active Fonts** | | **446.7 KB** | **248.1 KB** | **-44.5%** |
+| `noto-sans-subset/NotoSans-Regular.woff2` | 400 normal | 614.3 KiB | 32.9 KiB | -94.7% |
+| `noto-sans-subset/NotoSans-Italic.woff2` | 400 italic | 627.3 KiB | 33.7 KiB | -94.6% |
+| `noto-sans-subset/NotoSans-Medium.woff2` | 500 normal | 616.3 KiB | 33.8 KiB | -94.5% |
+| `noto-sans-subset/NotoSans-SemiBold.woff2` | 600 normal | 616.6 KiB | 33.8 KiB | -94.5% |
+| `noto-sans-subset/NotoSans-Bold.woff2` | 700 normal | 616.2 KiB | 33.5 KiB | -94.6% |
+| `noto-sans-subset/NotoSansMono-Regular.woff2` | 400 normal | 396.4 KiB | 27.5 KiB | -93.1% |
+| `tiempos-subset/TiemposHeadline-Regular.woff2` | 400 normal | 16.3 KiB | 5.9 KiB | -63.6% |
+| `material-symbols/material-symbols-outlined.woff2` | 400 normal | — | 1.8 KiB | — |
+| **Total active (8 files)** | | | **202.9 KiB** | |
 
-> [!NOTE]
-> **Pruned Variant:** `RoslindaleDeckNarrow-Medium-Edu.woff2` (66.2 KB) was previously loaded solely for the navbar brand link. The navbar now uses `RoslindaleDeckNarrow-Regular` (`font-normal`), completely eliminating that 66 KB download.
+- **Noto Sans subtotal:** 3,487.0 KiB → 195.2 KiB (-94.4%).
+- **No synthetic weights or italics:** `.type-body` sets `font-synthesis: none`. `pnpm run lint:css` (`scripts/lint-tailwind.mjs`) fails if `layouts/` or `content/` requests a weight/style not listed above, or uses a redundant non-mono family utility (`font-sans`, `font-serif`, `font-display`, `font-body`, `font-heading`, `font-deck`).
+- **Tiempos Headline coverage:** Converted from the trial font `font-sources/tiempos-font-family/TestTiemposHeadline-Regular-BF66457a508e31a.otf` (personal use only). It holds 67 glyphs (66 codepoints: ASCII letters, digits, space, `,`, `-`, and `.`) and no Swedish diacritics.
+- **Material Symbols coverage:** Licensed under Apache 2.0 (`static/assets/fonts/material-symbols/LICENSE`). It includes five icon ligatures: `arrow_back`, `arrow_forward`, `chevron_right`, `open_in_new`, and `play_arrow`.
 
----
+## Updating Font Subsets
 
-## Why and How Fonts Are Subsetted
+### Noto Sans and Noto Sans Mono
 
-Commercial typefaces ship with comprehensive character sets (often 1,000+ glyphs) including Cyrillic, Greek, fractions, complex math symbols, and historical ligatures. 
+Install the Python prerequisites once:
 
-Subsetting strips away all unused tables and glyphs while preserving:
-- Full English and Swedish alphabets (including `å`, `ä`, `ö`, `Å`, `Ä`, `Ö`).
-- Common European diacritics (`é`, `è`, `ê`, `ü`, `ñ`, etc.).
-- Editorial punctuation (curly quotes `‘` `’` `“` `”`, em dash `—`, en dash `–`, ellipsis `…`, bullets `•`).
-- Common symbols and currency (`€`, `$`, `£`, `©`, `®`, `°`, `²`, `³`).
-- OpenType features (`*`) including standard ligatures, discretionary ligatures, and kerning tables.
-
-### Original Full Font Backup
-
-The complete, un-subsetted `.woff2` files are safely archived in:
-```text
-assets/fonts_original/
-```
-These source files are **not** served directly by Hugo (since they reside in `assets/`, not `static/`).
-
----
-
-## Re-Running or Updating the Subsetting
-
-If you add new content requiring additional Unicode glyphs, or want to update font configurations, run:
-
-```bash
-pnpm run subset:fonts
-```
-
-Or run Python directly:
-```bash
-python scripts/subset_fonts.py
-```
-
-### Script Requirements
-The script uses `fonttools` and `brotli`:
 ```bash
 pip install fonttools brotli
 ```
 
-### Customizing the Unicode Range
-Edit `UNICODE_RANGES` in `scripts/subset_fonts.py`:
+Run the subsetting script:
+
+```bash
+pnpm run subset:fonts:noto
+```
+
+Or run Python directly:
+
+```bash
+python scripts/subset_noto_fonts.py
+```
+
+The script reads static `.ttf` files from `font-sources/Noto_Sans/static/` (and `font-sources/static/NotoSansMono-Regular.ttf`), preserves OpenType layout features (`layout_features = ["*"]`), disables hinting, enables `desubroutinize`, and writes `.woff2` files to `static/assets/fonts/noto-sans-subset/`.
+
+To add or remove Unicode blocks, edit `UNICODES` in `scripts/subset_noto_fonts.py`:
+
 ```python
-UNICODE_RANGES = (
-    "U+0020-007E,"   # Basic Latin (ASCII)
-    "U+00A0-00FF,"   # Latin-1 Supplement (Swedish å, ä, ö, accents)
-    "U+0100-017F,"   # Latin Extended-A
-    "U+2000-206F,"   # General Punctuation (quotes, dashes)
-    "U+2070-209F,"   # Superscripts and Subscripts
-    "U+20A0-20CF,"   # Currency Symbols (€)
-    "U+2100-214F,"   # Letterlike Symbols
-    "U+2190-21FF"    # Arrows
+UNICODES = (
+    "U+0020-007E,"     # Basic Latin
+    "U+00A0-00FF,"     # Latin-1 punctuation and symbols (includes å, ä, ö, Å, Ä, Ö)
+    "U+0100-017F,"     # Latin Extended-A
+    "U+2000-206F,"     # General punctuation
+    "U+2070-209F,"     # Superscripts and subscripts
+    "U+20A0-20CF,"     # Currency symbols
+    "U+2100-214F,"     # Letterlike symbols
+    "U+2190-21FF"      # Arrows
 )
 ```
 
----
+### Tiempos Headline and Material Symbols
 
-## System Monospace Font Stack
+Neither font has a subsetting script in `scripts/`. To add another Material Symbols icon, replace `static/assets/fonts/material-symbols/material-symbols-outlined.woff2` with a subset containing the five existing icon names plus the new one (originally downloaded from Google Fonts' `icon_names` subset).
 
-Rather than downloading 32+ KiB of Google Fonts JetBrains Mono over the network, monospace text uses the native system font stack:
+## Preloading and Versioning
 
-```css
---font-mono: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-```
+- All 8 active `.woff2` files are preloaded in `<head>` in `layouts/_default/baseof.html` with `crossorigin`.
+- `assets/css/main.css` compiles to `assets/generated.css`, which `layouts/partials/css.html` minifies and inlines into `<style>`.
+- `layouts/partials/asset-url.html` (for preload tags) and `layouts/partials/version-assets.html` (for inline CSS `url(...)` rules) rewrite `/assets/fonts/...` paths to SHA-256-fingerprinted copies under `/assets/versioned/...`. Font updates get new URLs for cache busting on GitHub Pages, while unversioned copies stay at `/assets/fonts/...`.
+- CI runs `python3 scripts/check_asset_versions.py` to confirm every `/assets/` URL is versioned, hashes match file contents, rebuilds keep identical URLs, and output HTML omits `font-display:swap` and Google Fonts URLs.
 
-- **macOS / iOS:** Renders in **SF Mono** (crisp San Francisco Monospaced).
-- **Windows:** Renders in **Consolas**.
-- **Linux:** Renders in **Liberation Mono** or system monospace.
-- **Cost:** **0 bytes, 0 HTTP requests, 0 latency**.
+## Unused and Archived Fonts
 
----
-
-## Performance & Caching
-
-1. **Preloading Above-the-Fold Fonts:**
-   The 3 essential fonts needed for initial paint are preloaded in `<head>` via `layouts/_default/baseof.html`:
-   - `RoslindaleDisplay-Medium-Edu.woff2` (H1 title)
-   - `RoslindaleText-Regular-Edu.woff2` (Body copy)
-   - `RoslindaleDeckNarrow-Regular-Edu.woff2` (Intro paragraph)
-
-2. **HTTP Caching in Production:**
-   When deployed behind a CDN or web host, `.woff2` files should be served with immutable caching headers:
-   ```http
-   Cache-Control: public, max-age=31536000, immutable
-   ```
-   After initial download, repeat page views and navigation across pages load all fonts instantly with zero network cost.
+- **Roslindale (legacy):** `static/assets/fonts/Roslindale*.woff2` (7 files, 248.1 KiB) and the un-subsetted originals in `assets/fonts_original/` (8 files) are no longer referenced by CSS or layouts. Because files in `static/` are copied into `public/` during builds, the 7 `.woff2` files are still emitted even though nothing loads them. The legacy subsetter remains at `scripts/subset_fonts.py` (`pnpm run subset:fonts`).
+- **Extra Tiempos weights:** `static/assets/fonts/tiempos-subset/` also holds 5 unreferenced `.woff2` files (`TiemposFine-Regular`, `TiemposHeadline-Italic`, `TiemposText-Bold`, `TiemposText-Italic`, `TiemposText-Regular`).
+- **Source archives:** `font-sources/` stores the full Noto Sans / Noto Sans Mono sources (`OFL.txt`), Tiempos test fonts (`tiempos-font-family/`, personal use only), and archived `addepar/` and `datocms/` directories. Hugo does not publish `font-sources/` or `assets/fonts_original/`.

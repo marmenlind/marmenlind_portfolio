@@ -4,18 +4,29 @@ Personal portfolio and technical writing website: [marmenlind.com](https://marme
 
 ## Development
 
+Requires Hugo (`0.162.0` in CI) and `pnpm`.
+
 ```bash
 # Install dependencies
 pnpm install
 
-# Run Tailwind CSS build + Hugo dev server
+# Run Tailwind CSS build and Hugo dev server (includes drafts)
 pnpm run dev
 
-# Run production preview build for performance auditing
+# Serve a minified local preview without live reload (includes drafts; run pnpm run css first if styles changed)
 pnpm run preview
 
-# Re-run font subsetting (Roslindale woff2 fonts)
-pnpm run subset:fonts
+# Build the production site into public/
+pnpm run build
+
+# Lint Tailwind classes in layouts/ and content/ against assets/css/main.css
+pnpm run lint:css
+
+# Verify hashed /assets/ URLs and font loading rules (same check as CI)
+python scripts/check_asset_versions.py
+
+# Re-run Noto Sans / Noto Sans Mono font subsetting
+pnpm run subset:fonts:noto
 ```
 
 ## Documentation
